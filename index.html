@@ -1,230 +1,1652 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#FAF8F5">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Inu Cho">
-<meta name="format-detection" content="telephone=no">
-<title>Inu Cho — UC Berkeley</title>
-<meta name="description" content="Inu Cho: Regents' and Chancellor's Scholar, Chemical Biology at UC Berkeley, NREMT-Certified EMT, and researcher.">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css">
-<script>
-  (function() {
-    try {
-      const savedTheme = localStorage.getItem('inu_theme');
-      const theme = savedTheme || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-      document.documentElement.setAttribute('data-theme', theme);
-      const themeColor = document.querySelector('meta[name="theme-color"]');
-      if (themeColor) themeColor.setAttribute('content', theme === 'dark' ? '#0D131A' : '#FAF8F5');
-    } catch (e) {}
-  })();
-</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0A0A0A" />
+  <title>Inu Cho, UC Berkeley</title>
+  <meta name="description" content="Inu Cho: UC Berkeley Chemical Biology, Regents' and Chancellor's Scholar, NREMT-Certified EMT-Basic, and researcher." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Instrument+Serif:ital@0;1&family=Syne:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    /* ==========================================================================
+       TOKENS & RESET (Monochrome B&W, Zero Monospace, DESIGN.md Compliant)
+       ========================================================================== */
+    :root {
+      --bg: #FFFFFF;
+      --surface: #FAFAFA;
+      --ink: #0A0A0A;
+      --muted: #525252;
+      --border: #E5E5E5;
+      --dark-bg: #0A0A0A;
+      --dark-surface: #141414;
+      --dark-ink: #FFFFFF;
+      --dark-muted: #A3A3A3;
+      --dark-border: rgba(255, 255, 255, 0.16);
+      --radius: 4px;
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      -webkit-text-size-adjust: 100%;
+      background: #0A0A0A;
+      scrollbar-gutter: stable;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      background: #0A0A0A;
+      color: var(--ink);
+      font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    main { background: var(--bg); }
+    ::selection { background: #0A0A0A; color: #FFFFFF; }
+    .hero-band ::selection { background: #FFFFFF; color: #0A0A0A; }
+    h1, h2, h3 { text-wrap: balance; overflow-wrap: anywhere; }
+    p, li { text-wrap: pretty; overflow-wrap: anywhere; }
+    a { color: inherit; text-underline-offset: 3px; }
+    img { display: block; max-width: 100%; }
+    button { font: inherit; -webkit-tap-highlight-color: transparent; }
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: #0A0A0A;
+      color: #FFFFFF;
+      padding: 10px 16px;
+      z-index: 1000;
+      text-decoration: none;
+      font-size: 13px;
+    }
+    .skip-link:focus { left: 16px; top: 16px; }
+
+    .wrap {
+      max-width: 1200px;
+      width: 100%;
+      min-width: 0;
+      margin: 0 auto;
+      padding: 0 max(32px, env(safe-area-inset-left)) 0 max(32px, env(safe-area-inset-right));
+    }
+
+    /* ==========================================================================
+       HEADER & HERO (Creative Monochrome Poster + Clear Credentials)
+       ========================================================================== */
+    .hero-band {
+      background: var(--dark-bg);
+      color: var(--dark-ink);
+      border-bottom: 1px solid var(--dark-border);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero-band > .wrap {
+      width: 100%;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero-inner {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 40px 0 56px;
+    }
+
+    .site-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--dark-border);
+      flex-wrap: wrap;
+    }
+
+    .site-brand {
+      font-family: "Syne", sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+      display: inline-block;
+      transition: opacity 150ms var(--ease-out), transform 130ms var(--ease-out);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .site-brand:hover { opacity: 0.8; }
+    }
+    .site-brand:active { transform: scale(0.97); }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      font-size: 13.5px;
+      color: var(--dark-muted);
+    }
+
+    .site-nav a {
+      position: relative;
+      text-decoration: none;
+      padding: 8px 0;
+      display: inline-block;
+      transition: color 150ms var(--ease-out), transform 130ms var(--ease-out);
+    }
+
+    .site-nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 4px;
+      height: 1.5px;
+      background: var(--dark-ink);
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform 260ms var(--ease-out);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .site-nav a:hover { color: var(--dark-ink); }
+      .site-nav a:hover::after { transform: scaleX(1); }
+    }
+    .site-nav a:focus-visible::after { transform: scaleX(1); }
+    .site-nav a:active { transform: scale(0.97); }
+
+    .hero-subtitle {
+      font-size: 13.5px;
+      color: var(--dark-muted);
+      margin: 0 0 12px;
+    }
+
+    .hero-title {
+      font-family: "Syne", sans-serif;
+      font-size: clamp(36px, 7.6vw, 102px);
+      line-height: 0.94;
+      letter-spacing: -0.035em;
+      font-weight: 800;
+      margin: 0 0 36px;
+    }
+
+    .hero-title span {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-style: normal;
+      font-weight: 400;
+      letter-spacing: -0.015em;
+      color: #D4D4D4;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 260px 1.2fr 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .archival-frame {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .archival-frame-inner {
+      flex: 1;
+      height: 100%;
+      min-height: 280px;
+      overflow: hidden;
+      background: #141414;
+      border-radius: 2px;
+    }
+
+    .archival-frame-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .hero-card {
+      border-top: 1px solid var(--dark-border);
+      padding-top: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+      min-width: 0;
+    }
+
+    .hero-card-top {
+      justify-content: flex-start;
+      gap: 18px;
+    }
+
+    .card-heading {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--dark-muted);
+      margin: 0 0 12px;
+    }
+
+    .hero-intro {
+      font-size: 15.5px;
+      line-height: 1.65;
+      color: var(--dark-ink);
+      margin: 0;
+      max-width: 58ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: var(--radius);
+      background: #FFFFFF;
+      color: #0A0A0A;
+      border: 1px solid #FFFFFF;
+      font-size: 13.5px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: opacity 150ms var(--ease-out), transform 140ms var(--ease-out);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+    }
+    .btn-primary:active { transform: scale(0.97); }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      min-width: 126px;
+      padding: 0 18px;
+      border-radius: var(--radius);
+      background: transparent;
+      color: #FFFFFF;
+      border: 1px solid var(--dark-border);
+      font-size: 13.5px;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 150ms var(--ease-out), background 150ms var(--ease-out), transform 140ms var(--ease-out);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .btn-secondary:hover {
+        border-color: #FFFFFF;
+        background: rgba(255, 255, 255, 0.06);
+      }
+    }
+    .btn-secondary:active { transform: scale(0.97); }
+
+    .cred-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .cred-item {
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--dark-border);
+    }
+
+    .cred-item:last-child { border-bottom: 0; padding-bottom: 0; }
+
+    .cred-title {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: 24px;
+      line-height: 1.1;
+      margin-bottom: 3px;
+    }
+
+    .cred-sub {
+      font-size: 13px;
+      color: var(--dark-muted);
+    }
+
+    /* ==========================================================================
+       INTERACTIVE CURRICULUM VITAE (Crisp White Paper, High Scannability)
+       ========================================================================== */
+    .cv-section {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+
+    .section-title {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: clamp(32px, 4vw, 44px);
+      font-weight: 400;
+      line-height: 1.05;
+      margin: 0;
+    }
+
+    .section-note {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 6px 0 0;
+      max-width: 58ch;
+    }
+
+    .filter-bar {
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .filter-underline {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 1.5px;
+      background: var(--ink);
+      pointer-events: none;
+    }
+
+    .filter-bar[data-ready] .filter-underline {
+      transition: transform 200ms var(--ease-out), width 200ms var(--ease-out);
+    }
+
+    .filter-btn {
+      min-height: 44px;
+      padding: 8px 0;
+      border-radius: 0;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: color 160ms var(--ease-out), transform 130ms var(--ease-out);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .filter-btn:hover { color: var(--ink); }
+    }
+    .filter-btn:active { transform: scale(0.97); }
+
+    .filter-btn[aria-pressed="true"] {
+      color: var(--ink);
+    }
+
+    /* CV Accordion List */
+    .cv-list {
+      border-top: 1px solid var(--ink);
+    }
+
+    .cv-row {
+      border-bottom: 1px solid var(--border);
+      transition: background 150ms var(--ease-out), opacity 180ms var(--ease-out);
+      min-width: 0;
+    }
+
+    .cv-row.is-entering {
+      opacity: 0;
+    }
+
+    .cv-row:hover { background: var(--surface); }
+
+    .cv-trigger {
+      width: 100%;
+      background: transparent;
+      border: 0;
+      padding: 20px 12px;
+      text-align: left;
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: 160px 170px 1.2fr 1.3fr 36px;
+      gap: 16px;
+      align-items: center;
+      transition: transform 130ms var(--ease-out);
+    }
+
+    .cv-trigger:active { transform: scale(0.996); }
+
+    .cv-dates {
+      font-size: 13px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cv-cat {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .cv-org {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: 24px;
+      line-height: 1.1;
+      color: var(--ink);
+    }
+
+    .cv-role-brief {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .cv-toggle-icon {
+      text-align: right;
+      font-size: 18px;
+      color: var(--muted);
+      transition: transform 180ms var(--ease-out), color 150ms var(--ease-out);
+    }
+
+    .cv-row[data-open="true"] .cv-toggle-icon {
+      color: var(--ink);
+      transform: rotate(180deg);
+    }
+
+    .cv-drawer {
+      display: grid;
+      grid-template-rows: 0fr;
+      padding: 0 12px 0 362px;
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: #262626;
+      opacity: 0;
+      transition: grid-template-rows 190ms var(--ease-out), opacity 160ms var(--ease-out), padding-bottom 190ms var(--ease-out);
+    }
+
+    .cv-drawer-inner {
+      overflow: hidden;
+    }
+
+    .cv-row[data-open="true"] .cv-drawer {
+      grid-template-rows: 1fr;
+      padding-bottom: 22px;
+      opacity: 1;
+    }
+
+    .cv-drawer-meta {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .cv-drawer ul {
+      margin: 0;
+      padding-left: 18px;
+      max-width: 58ch;
+    }
+
+    .cv-drawer li { margin-bottom: 6px; }
+
+    /* Supplementary Credentials Grid (Minimal Guiding Lines, No Boxes) */
+    .supp-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 36px;
+      margin-top: 48px;
+    }
+
+    .supp-card {
+      border-top: 1px solid var(--ink);
+      padding-top: 18px;
+      min-width: 0;
+    }
+
+    .supp-card h3 {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: 24px;
+      font-weight: 400;
+      margin: 0 0 12px;
+    }
+
+    .supp-card p, .supp-card li {
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--muted);
+      margin: 0 0 8px;
+    }
+
+    .supp-card ul {
+      margin: 0;
+      padding-left: 16px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      border-radius: 999px;
+      color: var(--ink);
+    }
+
+    /* ==========================================================================
+       ORIGAMI ARCHIVAL PLATES (Secondary Portfolio Section)
+       ========================================================================== */
+    .origami-section {
+      padding: 64px 0 80px;
+      background: var(--surface);
+    }
+
+    .plates-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 28px;
+    }
+
+    .plate-card {
+      position: relative;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      padding: 0;
+      text-align: left;
+      cursor: pointer;
+      min-width: 0;
+      transition: transform 180ms var(--ease-out), border-color 160ms var(--ease-out);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .plate-card:hover {
+        transform: translateY(-2px);
+        border-color: var(--ink);
+      }
+      .plate-card:hover .plate-media img { transform: scale(1.025); }
+    }
+
+    .plate-card:active { transform: scale(0.985); }
+
+    .plate-media {
+      background: #0D0D0D;
+      aspect-ratio: 4 / 3;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .plate-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transition: transform 200ms var(--ease-out);
+    }
+
+    .plate-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+      gap: 12px;
+    }
+
+    .plate-num {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .plate-title {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: 25px;
+      line-height: 1.1;
+      color: var(--ink);
+      margin: 0 0 4px;
+    }
+
+    .plate-designer {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+      margin: 0 0 10px;
+    }
+
+    .plate-note {
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .plate-specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* ==========================================================================
+       FOOTER
+       ========================================================================== */
+    .site-footer {
+      background: #FFFFFF;
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a,
+    .footer-links span {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      text-decoration: none;
+    }
+
+    /* Subtle Top Scroll Progress Hairline & Scroll Reveals */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--ink);
+      transform-origin: left center;
+      transform: scaleX(0);
+      z-index: 9000;
+      pointer-events: none;
+    }
+
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 500ms var(--ease-out), transform 520ms var(--ease-out);
+    }
+
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .footer-links a {
+      position: relative;
+      transition: color 180ms var(--ease-out), transform 130ms var(--ease-out);
+    }
+
+    .footer-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 4px;
+      height: 1.5px;
+      background: var(--ink);
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform 260ms var(--ease-out);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .footer-links a:hover { color: var(--ink); text-decoration: none; }
+      .footer-links a:hover::after { transform: scaleX(1); }
+    }
+    .footer-links a:focus-visible::after { transform: scaleX(1); }
+    .footer-links a:active { transform: scale(0.97); }
+
+    /* ==========================================================================
+       LIGHTBOX MODAL (Fully Interruptible CSS Transitions)
+       ========================================================================== */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(10, 10, 10, 0.88);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 160ms var(--ease-out), visibility 0s linear 160ms;
+    }
+
+    .lightbox[data-open="true"] {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transition: opacity 180ms var(--ease-out), visibility 0s linear 0s;
+    }
+
+    .lightbox-card {
+      background: #111111;
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: var(--radius);
+      max-width: 920px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      overflow: hidden;
+      opacity: 0;
+      transform: scale(0.96) translateY(6px);
+      transition: transform 160ms var(--ease-out), opacity 150ms var(--ease-out);
+    }
+
+    .lightbox[data-open="true"] .lightbox-card {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+      transition: transform 220ms var(--ease-out), opacity 190ms var(--ease-out);
+    }
+
+    .lightbox.is-dragging,
+    .lightbox.is-dragging .lightbox-card,
+    .lightbox.is-dragging .lightbox-media img {
+      transition: none !important;
+    }
+
+    .lightbox-media {
+      background: #0D0D0D;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      aspect-ratio: 4 / 3;
+      width: 100%;
+      overflow: hidden;
+      touch-action: none;
+      cursor: grab;
+    }
+
+    .lightbox-media:active { cursor: grabbing; }
+
+    .lightbox-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      user-select: none;
+      -webkit-user-drag: none;
+      transition: transform 220ms var(--ease-out), opacity 180ms var(--ease-out);
+    }
+
+    .lightbox-info {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .lightbox-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .lightbox-nav-group {
+      display: flex;
+      gap: 6px;
+    }
+
+    .lightbox-nav-btn,
+    .lightbox-close {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #FFFFFF;
+      border-radius: var(--radius);
+      min-height: 44px;
+      padding: 0 14px;
+      cursor: pointer;
+      font-size: 13px;
+      transition: background 150ms var(--ease-out), transform 120ms var(--ease-out);
+    }
+
+    .lightbox-nav-btn:hover,
+    .lightbox-close:hover { background: rgba(255, 255, 255, 0.1); }
+    .lightbox-nav-btn:active,
+    .lightbox-close:active { transform: scale(0.97); }
+
+    /* ==========================================================================
+       RESPONSIVE
+       ========================================================================== */
+    @media (max-width: 1024px) {
+      .hero-grid { grid-template-columns: 240px 1fr; }
+      .hero-card:last-child { grid-column: 1 / -1; }
+      .cv-trigger { grid-template-columns: 140px 140px 1fr 28px; }
+      .cv-role-brief { display: none; }
+      .cv-drawer { padding-left: 296px; }
+      .supp-grid { grid-template-columns: 1fr; }
+      .plates-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 768px) {
+      .wrap { padding: 0 20px; }
+      .hero-title { font-size: 30px; line-height: 1.04; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .archival-frame { max-width: 240px; }
+      .cv-trigger { grid-template-columns: 1fr; gap: 4px; padding: 16px 8px; }
+      .cv-toggle-icon { display: none; }
+      .cv-drawer { padding: 0 8px 18px; }
+      .plate-card { grid-template-columns: 1fr; }
+      .plates-grid { grid-template-columns: 1fr; }
+      .lightbox-card { grid-template-columns: 1fr; max-height: 90vh; overflow-y: auto; }
+      .lightbox-media { min-height: 240px; max-height: 42vh; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .site-brand,
+      .site-nav a,
+      .site-nav a::after,
+      .btn-primary,
+      .btn-secondary,
+      .filter-btn,
+      .filter-underline,
+      .cv-row,
+      .cv-trigger,
+      .cv-toggle-icon,
+      .cv-drawer,
+      .plate-card,
+      .plate-media img,
+      .reveal-item,
+      .lightbox,
+      .lightbox-card,
+      .lightbox-close {
+        transition: opacity 150ms ease !important;
+        transform: none !important;
+      }
+      .reveal-item { opacity: 1 !important; }
+    }
+
+    /* ==========================================================================
+       PRINT STYLESHEET (Ink-friendly CV only, hides Origami & Nav Chrome)
+       ========================================================================== */
+    @media print {
+      @page { margin: 0.55in; }
+      body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        font-size: 10.5pt;
+        line-height: 1.45;
+      }
+      .site-header,
+      .hero-actions,
+      .archival-frame,
+      .filter-bar,
+      .cv-toggle-icon,
+      .origami-section,
+      .site-footer,
+      .lightbox,
+      .scroll-progress,
+      .skip-link {
+        display: none !important;
+      }
+      .reveal-item { opacity: 1 !important; transform: none !important; }
+      .hero-band {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        border-bottom: 1.5pt solid #000000 !important;
+        padding: 0 !important;
+      }
+      .hero-inner { padding: 0 0 14pt !important; }
+      .hero-title {
+        font-size: 24pt !important;
+        color: #000000 !important;
+        margin: 0 0 6pt !important;
+      }
+      .hero-title span { color: #000000 !important; }
+      .hero-subtitle, .hero-intro, .cred-sub { color: #222222 !important; }
+      .hero-grid { display: block !important; }
+      .hero-card {
+        background: #FFFFFF !important;
+        border: 0 !important;
+        padding: 0 !important;
+        margin-bottom: 8pt;
+      }
+      .card-heading, .cred-list { display: none !important; }
+      .print-contact-line {
+        display: block !important;
+        font-size: 9.5pt;
+        margin-bottom: 8pt;
+      }
+      .cv-section { padding: 12pt 0 !important; border-bottom: 0 !important; }
+      .section-title { font-size: 16pt !important; margin-bottom: 8pt !important; }
+      .section-note { display: none !important; }
+      .cv-row { display: block !important; page-break-inside: avoid; border-bottom: 0.5pt solid #CCCCCC !important; }
+      .cv-trigger {
+        display: flex !important;
+        flex-wrap: wrap;
+        gap: 4pt 12pt;
+        padding: 8pt 0 2pt !important;
+      }
+      .cv-org { font-size: 12pt !important; font-weight: 700 !important; }
+      .cv-drawer {
+        display: block !important;
+        grid-template-rows: 1fr !important;
+        opacity: 1 !important;
+        padding: 0 0 8pt !important;
+        font-size: 9.5pt !important;
+      }
+      .supp-grid {
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 10pt !important;
+        margin-top: 12pt !important;
+        page-break-inside: avoid;
+      }
+      .supp-card {
+        background: #FFFFFF !important;
+        border: 0.5pt solid #CCCCCC !important;
+        padding: 8pt !important;
+      }
+      .supp-card h3 { font-size: 11.5pt !important; margin-bottom: 4pt !important; }
+      .supp-card p, .supp-card li { font-size: 9pt !important; color: #222222 !important; }
+    }
+    .print-contact-line { display: none; }
+  </style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to main content</a>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#cv">Skip to Curriculum Vitae</a>
 
-<header class="site-nav-bar">
-  <div class="wrap">
-    <a class="brand" href="index.html">
-      <span class="name">Inu Cho</span>
-      <span class="role">UC Berkeley</span>
-    </a>
-    <div class="nav-cluster">
-      <nav class="site-links" aria-label="Main Navigation">
-        <a href="index.html" aria-current="page"><svg class="nav-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg><span class="nav-label nav-label-full">Overview</span><span class="nav-label nav-label-short" aria-hidden="true">Home</span></a>
-        <a href="research.html"><svg class="nav-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6.5L4.6 18.4A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.4-2.6L14 9.5V3"/><path d="M7.5 15h9"/></svg><span class="nav-label">Research</span></a>
-        <a href="cv.html"><svg class="nav-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h6"/></svg><span class="nav-label nav-label-full">Curriculum Vitae</span><span class="nav-label nav-label-short" aria-hidden="true">CV</span></a>
-        <a href="origami.html"><svg class="nav-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 12l9 9 9-9z"/><path d="M12 3v18"/><path d="M3 12h18"/></svg><span class="nav-label">Origami</span></a>
-        <a href="goals.html"><svg class="nav-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg><span class="nav-label nav-label-full">Aims &amp; Milestones</span><span class="nav-label nav-label-short" aria-hidden="true">Aims</span></a>
-      </nav>
-      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
-        <svg class="theme-icon-sun" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="5"></circle>
-          <line x1="12" y1="1" x2="12" y2="3"></line>
-          <line x1="12" y1="21" x2="12" y2="23"></line>
-          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-          <line x1="1" y1="12" x2="3" y2="12"></line>
-          <line x1="21" y1="12" x2="23" y2="12"></line>
-          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-        </svg>
-        <svg class="theme-icon-moon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-        </svg>
-        <span class="theme-toggle-text">Dark</span>
+  <div class="hero-band">
+    <div class="wrap">
+      <header class="site-header">
+        <a class="site-brand" href="#top">Inu Cho</a>
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="#cv">Curriculum Vitae</a>
+          <a href="#origami">Origami Portfolio</a>
+          <a href="https://linkedin.com/in/inu-cho-4a70222b4/" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a href="mailto:inucho@berkeley.edu">inucho@berkeley.edu</a>
+        </nav>
+      </header>
+
+      <section class="hero-inner" id="top" aria-label="Introduction">
+        <p class="hero-subtitle">Berkeley, CA · B.S. Chemical Biology · NREMT-Certified EMT-Basic</p>
+        <h1 class="hero-title">Inu Cho<br /><span>CV &amp; Portfolio</span></h1>
+        <p class="print-contact-line">Berkeley, CA · (310) 977-4313 · inucho@berkeley.edu · linkedin.com/in/inu-cho-4a70222b4/</p>
+
+        <div class="hero-grid">
+          <div class="archival-frame">
+            <div class="archival-frame-inner">
+              <img src="assets/headshot.jpg" alt="Portrait of Inu Cho" width="600" height="800" fetchpriority="high" decoding="async" onerror="this.style.opacity='0'" />
+            </div>
+          </div>
+
+          <div class="hero-card">
+            <div>
+              <h2 class="card-heading">Introduction</h2>
+              <p class="hero-intro">
+                I am an undergraduate studying Chemical Biology at UC Berkeley, where I am a Regents' and Chancellor's Scholar. My recent work spans cone beam computed tomography imaging at the UC Irvine Earthman Lab, independent research at the Cabrillo Marine Aquarium, and frontline training as an NREMT-certified EMT-Basic. I am currently seeking undergraduate research, clinical, and hospital opportunities where I can contribute carefully to patient care and experimental work.
+              </p>
+            </div>
+            <div class="hero-actions">
+              <a class="btn-primary" href="assets/Inu_Cho_CV.pdf" download="Inu_Cho_CV.pdf">Download CV (PDF)</a>
+              <button class="btn-secondary" type="button" id="copy-email-btn">Copy Email</button>
+            </div>
+          </div>
+
+          <div class="hero-card hero-card-top">
+            <h2 class="card-heading" style="margin-bottom:0;">Key Credentials</h2>
+            <ul class="cred-list">
+              <li class="cred-item">
+                <div class="cred-title">Regents' &amp; Chancellor's Scholar</div>
+                <div class="cred-sub">UC Berkeley merit honor awarded to &lt;2% of admits</div>
+              </li>
+              <li class="cred-item">
+                <div class="cred-title">NREMT EMT-Basic &amp; BLS</div>
+                <div class="cred-sub">California licensure · 130+ hospital &amp; ride-along hours</div>
+              </li>
+              <li class="cred-item">
+                <div class="cred-title">Regeneron ISEF Finalist</div>
+                <div class="cred-sub">UC Irvine Earthman Lab · Cabrillo Marine Aquarium</div>
+              </li>
+              <li class="cred-item">
+                <div class="cred-title">4.0 / 5.0 GPA · SAT 1550</div>
+                <div class="cred-sub">National Merit Semifinalist · LA County Science Fair 1st Place</div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <main>
+    <section class="cv-section" id="cv" aria-label="Curriculum Vitae">
+      <div class="wrap">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Curriculum Vitae</h2>
+            <p class="section-note">Select a category to filter entries, or click any row to inspect project methods and outcomes.</p>
+          </div>
+          <div class="filter-bar" id="filter-bar" role="group" aria-label="Filter CV entries">
+            <span class="filter-underline" aria-hidden="true"></span>
+            <button class="filter-btn" data-cat="All" aria-pressed="true">All</button>
+            <button class="filter-btn" data-cat="Research & Labs" aria-pressed="false">Research &amp; Labs</button>
+            <button class="filter-btn" data-cat="Clinical & Volunteering" aria-pressed="false">Clinical &amp; Volunteering</button>
+            <button class="filter-btn" data-cat="Education & Leadership" aria-pressed="false">Education &amp; Leadership</button>
+          </div>
+        </div>
+
+        <div class="cv-list" id="cv-list"></div>
+
+        <div class="supp-grid">
+          <div class="supp-card">
+            <h3>Certifications &amp; Clinical Skills</h3>
+            <ul>
+              <li><strong>Certifications:</strong> NREMT-Certified EMT-Basic, Basic Life Support for Healthcare Providers (BLS), IS-100.c, IS-700.b, CPR, AED, Incident Control.</li>
+              <li><strong>Clinical Skills:</strong> Airway management, prehospital trauma life support, medication administration, patient assessment, triage, patient transport and discharge support, vital-sign monitoring.</li>
+            </ul>
+          </div>
+
+          <div class="supp-card">
+            <h3>Technical &amp; Academic</h3>
+            <ul>
+              <li><strong>Laboratory:</strong> CBCT image analysis, quantitative percussion diagnostics, laboratory data collection, hydrogel formulation, serial dilution.</li>
+              <li><strong>Coursework:</strong> Linear Algebra, Multivariable Calculus, Math 51, Chemistry 1A/1AL, AP Biology, AP Computer Science A.</li>
+              <li><strong>Languages:</strong> English (Native), Korean (Fluent), Spanish (Conversational).</li>
+            </ul>
+          </div>
+
+          <div class="supp-card">
+            <h3>Honors &amp; Awards</h3>
+            <ul>
+              <li>OTEFE Scholarship (2026)</li>
+              <li>Finalist, Regeneron ISEF (2025)</li>
+              <li>National Merit Semifinalist (2025)</li>
+              <li>1st Place, Chemistry &amp; 1st Place, Environmental Engineering (LA County Science &amp; Engineering Fair)</li>
+              <li>AP Scholar with Distinction, College Board</li>
+              <li>Gold Award, President's Volunteer Service Award (PVSA)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="origami-section" id="origami" aria-label="Origami Portfolio">
+      <div class="wrap">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Origami Portfolio</h2>
+            <p class="section-note">A personal practice in single-sheet and modular paper folding. Click any archival plate to inspect the full photograph.</p>
+          </div>
+        </div>
+        <div class="plates-grid" id="plates-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>Inu Cho · Berkeley, California</span>
+      <div class="footer-links">
+        <a href="assets/Inu_Cho_CV.pdf" download="Inu_Cho_CV.pdf">Download CV (PDF)</a>
+        <a href="https://linkedin.com/in/inu-cho-4a70222b4/" target="_blank" rel="noreferrer">LinkedIn</a>
+        <a href="mailto:inucho@berkeley.edu">inucho@berkeley.edu</a>
+        <span>(310) 977-4313</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title">
+    <div class="lightbox-card" id="lb-card">
+      <div class="lightbox-media" id="lb-media">
+        <img id="lb-img" src="" alt="" />
+      </div>
+      <div class="lightbox-info">
+        <div>
+          <div id="lb-meta" style="font-size:12.5px;color:#A3A3A3;margin-bottom:8px;"></div>
+          <h2 id="lb-title" style="font-family:'Instrument Serif',Georgia,serif;font-size:32px;font-weight:400;margin:0 0 12px;"></h2>
+          <p id="lb-specs" style="font-size:13px;color:#D4D4D4;margin:0 0 14px;"></p>
+          <p id="lb-desc" style="font-size:14px;line-height:1.6;color:#A3A3A3;margin:0;"></p>
+        </div>
+        <div class="lightbox-actions">
+          <div class="lightbox-nav-group">
+            <button class="lightbox-nav-btn" id="lb-prev" type="button" aria-label="Previous plate">← Prev</button>
+            <button class="lightbox-nav-btn" id="lb-next" type="button" aria-label="Next plate">Next →</button>
+          </div>
+          <button class="lightbox-close" id="lb-close" type="button">Close (Esc)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CV_ENTRIES = [
+      {
+        category: "Research & Labs",
+        dates: "Jul 2025 – Sep 2025",
+        org: "UC Irvine Earthman Lab",
+        role: "Research Intern",
+        location: "Irvine, CA",
+        brief: "CBCT diagnostic testing and quantitative percussion trials",
+        bullets: [
+          "Prepared 50 3D-printed teeth in acrylic mounts for Cone Beam Computed Tomography (CBCT) diagnostic testing and assisted with image analysis to evaluate structural changes.",
+          "Collected and synthesized experimental data across 30 quantitative percussion diagnostic trials to assess dental structural integrity."
+        ]
+      },
+      {
+        category: "Research & Labs",
+        dates: "Jul 2023 – Jun 2026",
+        org: "Cabrillo Marine Aquarium",
+        role: "Independent Researcher",
+        location: "San Pedro, CA",
+        brief: "Materials science, microbiology, and Regeneron ISEF Finalist",
+        bullets: [
+          "Designed and conducted 3 independent, hypothesis-driven research projects in materials science, microbiology, and environmental conservation; presented as a finalist in the Regeneron International Science and Engineering Fair (ISEF).",
+          "Provided husbandry and specialized care for 12 endangered marine species in the aquatic nursery."
+        ]
+      },
+      {
+        category: "Clinical & Volunteering",
+        dates: "Aug 2025 – Jun 2026",
+        org: "SoCal Regional Occupational Center",
+        role: "First Responder Trainee",
+        location: "Torrance, CA",
+        brief: "Two-semester EMS training and 30h clinical ride-along",
+        bullets: [
+          "Completed a two-semester emergency medicine training program with 30 hours of clinical ride-along experience, covering patient assessment, basic life support, and trauma/medical emergency protocols.",
+          "Built the foundation that led to earning NREMT EMT-Basic certification and California Licensure to Practice."
+        ]
+      },
+      {
+        category: "Clinical & Volunteering",
+        dates: "Oct 2024 – Oct 2025",
+        org: "Torrance Memorial Medical Center",
+        role: "Clinical Volunteer",
+        location: "Torrance, CA",
+        brief: "100+ hours in patient transport, discharge, and stat lab delivery",
+        bullets: [
+          "Volunteered 2 hours/week (100+ hours total) transporting patients across hospital departments and supporting nursing staff with the discharge process in a fast-paced clinical environment.",
+          "Delivered time-sensitive laboratory specimens weekly across all hospital departments, helping keep lab turnaround on schedule."
+        ]
+      },
+      {
+        category: "Research & Labs",
+        dates: "Aug 2024 – Aug 2025",
+        org: "PVPHS Science Research",
+        role: "Student Mentor",
+        location: "Palos Verdes Peninsula, CA",
+        brief: "Mentored junior researchers on experimental design",
+        bullets: [
+          "Guided junior researchers through the scientific method, project development, and experimental design.",
+          "Coached students on scientific communication, improving their presentations at regional science fairs."
+        ]
+      },
+      {
+        category: "Education & Leadership",
+        dates: "Expected May 2030",
+        org: "University of California, Berkeley",
+        role: "B.S. Chemical Biology",
+        location: "Berkeley, CA",
+        brief: "Regents' and Chancellor's Scholar (<2% of admits)",
+        bullets: [
+          "Regents' and Chancellor's Scholar (top university-wide merit honor, awarded to <2% of admits).",
+          "Relevant coursework: Linear Algebra, Multivariable Calculus, Math 51, Chemistry 1A/1AL, AP Biology, AP Computer Science A."
+        ]
+      },
+      {
+        category: "Education & Leadership",
+        dates: "Class of 2026",
+        org: "Palos Verdes Peninsula High School",
+        role: "GPA 4.0/4.0 (5.0 Weighted)",
+        location: "Palos Verdes Peninsula, CA",
+        brief: "SAT 1550 · National Merit Semifinalist",
+        bullets: [
+          "SAT: 1550, National Merit Semifinalist (2025), AP Scholar with Distinction."
+        ]
+      },
+      {
+        category: "Education & Leadership",
+        dates: "Aug 2024 – Jun 2026",
+        org: "CyberPatriot, PVPHS",
+        role: "Team Captain",
+        location: "Palos Verdes Peninsula, CA",
+        brief: "Directed 6-member team to State Platinum level",
+        bullets: [
+          "Directed a 6-member team to State Platinum level in national cybersecurity competitions, formulating strategies to identify and resolve complex security vulnerabilities under strict time constraints."
+        ]
+      },
+      {
+        category: "Education & Leadership",
+        dates: "Jun 2024 – Jun 2026",
+        org: "Math Team, PVPHS",
+        role: "President",
+        location: "Palos Verdes Peninsula, CA",
+        brief: "Competition strategy and weekly study sessions",
+        bullets: [
+          "Led team logistics and competition strategy for national and regional mathematics competitions; ran weekly study sessions and graded practice tests to raise overall team performance."
+        ]
+      },
+      {
+        category: "Education & Leadership",
+        dates: "Aug 2022 – Jun 2026",
+        org: "Technology Student Association (TSA), PVPHS",
+        role: "Team Captain",
+        location: "Palos Verdes Peninsula, CA",
+        brief: "National-level placement in TEAMS",
+        bullets: [
+          "Led a 4-member team to a national-level placement in the Tests of Engineering Aptitude, Mathematics, and Science (TEAMS) competition."
+        ]
+      },
+      {
+        category: "Education & Leadership",
+        dates: "Aug 2023 – Jun 2026",
+        org: "Music Honor Society (TRI-M), PVPHS",
+        role: "President",
+        location: "Palos Verdes Peninsula, CA",
+        brief: "Community service and chapter budgeting",
+        bullets: [
+          "Organized community service opportunities and managed the chapter's financial accounts and budgeting."
+        ]
+      },
+      {
+        category: "Education & Leadership",
+        dates: "Aug 2022 – Jun 2026",
+        org: "Principal's Advisory Council, PVPHS",
+        role: "Board Member",
+        location: "Palos Verdes Peninsula, CA",
+        brief: "Student advocacy and administrative proposals",
+        bullets: [
+          "Advocated for student needs and presented actionable proposals directly to school administrators."
+        ]
+      }
+    ];
+
+    const ORIGAMI_PLATES = [
+      {
+        plate: "Plate 01",
+        title: "Japanese Maple Leaf",
+        designer: "Satoshi Kamiya",
+        paper: "6×6, Tissue Foil",
+        img: "assets/origami-maple-leaf.jpg",
+        note: "A planar composition emphasizing vein structure, symmetry, and the geometric logic of botanical form."
+      },
+      {
+        plate: "Plate 02",
+        title: "Guinea Pig",
+        designer: "Robert Lang",
+        paper: "10×10, Metallic Foil",
+        img: "assets/origami-guinea-pig.jpg",
+        note: "A compact form defined by rounded shaping and subtle layering, capturing the natural posture and volume of the animal through geometric planning and circle-packing."
+      },
+      {
+        plate: "Plate 03",
+        title: "Koala",
+        designer: "Beth Johnson",
+        paper: "10×10, Elephant Hide",
+        img: "assets/origami-koala.jpg",
+        note: "Broad pleats and compressed layers define a soft, simplified figure that relies on curvature and abstract shaping rather than a structured box-pleat."
+      },
+      {
+        plate: "Plate 04",
+        title: "Phoenix 3.5",
+        designer: "Satoshi Kamiya",
+        paper: "25×25, Metallic Foil",
+        img: "assets/origami-phoenix.jpg",
+        note: "A complex figure with extended wings and tail, with multi-layered folding and anatomical logic erupting from the midpoint of the paper to symbolize rebirth."
+      },
+      {
+        plate: "Plate 05",
+        title: "Pentagon Rose",
+        designer: "Naomiki Sato",
+        paper: "10×10, Elephant Hide",
+        img: "assets/origami-pentagon-rose.jpg",
+        note: "Constructed from a pentagonal base, the spiral layering creates a mathematically precise floral form with curved folds."
+      },
+      {
+        plate: "Plate 06",
+        title: "Motorcycle",
+        designer: "Satoshi Kamiya",
+        paper: "Assorted Papers",
+        img: "assets/origami-motorcycle.jpg",
+        note: "A multipart assembly that translates mechanical complexity into fold-based articulation and structural precision."
+      },
+      {
+        plate: "Plate 07",
+        title: "Hat Tent",
+        designer: "Chris Palmer",
+        paper: "8×8, Elephant Hide",
+        img: "assets/origami-hat-tent.jpg",
+        note: "A radial-creased dome exploring symmetry and spatial volume through repetitive patterning."
+      },
+      {
+        plate: "Plate 08",
+        title: "Lyrebird",
+        designer: "Satoshi Kamiya",
+        paper: "10×10, Washi Paper",
+        img: "assets/origami-lyrebird.jpg",
+        note: "A slender composition with extended tail structures and balanced stance, demonstrating proportion and fold economy."
+      },
+      {
+        plate: "Plate 09",
+        title: "Spring",
+        designer: "Jeff Beynon",
+        paper: "2×11, Washi Paper",
+        img: "assets/origami-spring.jpg",
+        note: "A continuous helical structure expressing curvature, compression, and release through controlled tension along a single axis."
+      },
+      {
+        plate: "Plate 10",
+        title: "Rabbit",
+        designer: "Jun Maekawa",
+        paper: "6×6, Tissue Foil",
+        img: "assets/origami-rabbit.jpg",
+        note: "A geometric study in proportion, using angled folds to define posture and balance."
+      }
+    ];
+
+    // Copy Email (zero-CLS fixed-width label swap)
+    const copyBtn = document.getElementById("copy-email-btn");
+    copyBtn.addEventListener("click", () => {
+      navigator.clipboard?.writeText("inucho@berkeley.edu");
+      copyBtn.textContent = "Copied!";
+      setTimeout(() => { copyBtn.textContent = "Copy Email"; }, 1800);
+    });
+
+    // Render CV Rows
+    const cvListEl = document.getElementById("cv-list");
+    cvListEl.innerHTML = CV_ENTRIES.map((item, idx) => `
+      <article class="cv-row" data-cat="${item.category}" data-open="${idx < 4 ? 'true' : 'false'}">
+        <button class="cv-trigger" type="button" aria-expanded="${idx < 4 ? 'true' : 'false'}">
+          <span class="cv-dates">${item.dates}</span>
+          <span class="cv-cat">${item.category}</span>
+          <span class="cv-org">${item.org}</span>
+          <span class="cv-role-brief">${item.role} · ${item.brief}</span>
+          <span class="cv-toggle-icon" aria-hidden="true">${idx < 4 ? '−' : '+'}</span>
+        </button>
+        <div class="cv-drawer">
+          <div class="cv-drawer-inner">
+            <div class="cv-drawer-meta">${item.role} · ${item.location}</div>
+            <ul>${item.bullets.map((b) => `<li>${b}</li>`).join("")}</ul>
+          </div>
+        </div>
+      </article>
+    `).join("");
+
+    // CV Accordions
+    document.querySelectorAll(".cv-trigger").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const row = btn.closest(".cv-row");
+        const isOpen = row.getAttribute("data-open") === "true";
+        row.setAttribute("data-open", String(!isOpen));
+        btn.setAttribute("aria-expanded", String(!isOpen));
+        btn.querySelector(".cv-toggle-icon").textContent = !isOpen ? "−" : "+";
+      });
+    });
+
+    // CV Filters (Shared sliding underline + 180ms interruptible fade)
+    const filterBar = document.getElementById("filter-bar");
+    const filterUnderline = filterBar.querySelector(".filter-underline");
+    const filterBtns = [...filterBar.querySelectorAll(".filter-btn")];
+
+    function moveFilterUnderline(btn) {
+      if (!btn) return;
+      filterUnderline.style.width = btn.offsetWidth + "px";
+      filterUnderline.style.transform = `translateX(${btn.offsetLeft}px)`;
+    }
+
+    moveFilterUnderline(filterBtns.find((b) => b.getAttribute("aria-pressed") === "true"));
+    requestAnimationFrame(() => requestAnimationFrame(() => filterBar.setAttribute("data-ready", "")));
+    window.addEventListener("resize", () => {
+      moveFilterUnderline(filterBtns.find((b) => b.getAttribute("aria-pressed") === "true"));
+    });
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach((b) => b.setAttribute("aria-pressed", "false"));
+        btn.setAttribute("aria-pressed", "true");
+        moveFilterUnderline(btn);
+        const cat = btn.getAttribute("data-cat");
+        document.querySelectorAll(".cv-row").forEach((row) => {
+          const show = cat === "All" || row.getAttribute("data-cat") === cat;
+          if (show) {
+            if (row.style.display === "none") {
+              row.classList.add("is-entering");
+              row.style.display = "";
+              requestAnimationFrame(() => row.classList.remove("is-entering"));
+            }
+          } else {
+            row.style.display = "none";
+          }
+        });
+      });
+    });
+
+    // Render Origami Archival Plates
+    const platesGridEl = document.getElementById("plates-grid");
+    platesGridEl.innerHTML = ORIGAMI_PLATES.map((p, i) => `
+      <button class="plate-card" type="button" data-idx="${i}">
+        <div class="plate-media">
+          <img src="${p.img}" alt="${p.title} origami folded by Inu Cho" width="800" height="600" loading="lazy" decoding="async" onerror="this.style.opacity='0'" />
+        </div>
+        <div class="plate-body">
+          <div>
+            <div class="plate-num">${p.plate}</div>
+            <h3 class="plate-title">${p.title}</h3>
+            <div class="plate-designer">${p.designer}</div>
+            <p class="plate-note">${p.note}</p>
+          </div>
+          <div class="plate-specs">
+            <span>${p.paper}</span>
+          </div>
+        </div>
       </button>
-    </div>
-  </div>
-</header>
+    `).join("");
 
-<main class="wrap" id="main">
-  <!-- Profile Hero: Poised, warm, trustworthy, understated -->
-  <section class="hero-profile">
-    <div>
-      <p class="subhead">B.S. Chemical Biology · Regents' and Chancellor's Scholar</p>
-      <h1 class="hero-title">Inu Cho</h1>
-      <p class="hero-bio">
-        Undergraduate in Chemical Biology at the University of California, Berkeley. NREMT-Certified Emergency Medical Technician, materials and diagnostic dental research intern, and hospital clinical volunteer.
-      </p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="cv.html">Curriculum Vitae</a>
-        <a class="btn btn-secondary" href="research.html">View Research</a>
-        <a class="btn btn-secondary" href="mailto:inucho@berkeley.edu">Contact</a>
-      </div>
-    </div>
+    // Lightbox (Interruptible open/close + 1:1 Drag/Swipe Gestures + Focus Return)
+    const lb = document.getElementById("lightbox");
+    const lbCard = document.getElementById("lb-card");
+    const lbMedia = document.getElementById("lb-media");
+    const lbImg = document.getElementById("lb-img");
+    const lbTitle = document.getElementById("lb-title");
+    const lbMeta = document.getElementById("lb-meta");
+    const lbSpecs = document.getElementById("lb-specs");
+    const lbDesc = document.getElementById("lb-desc");
+    const lbCloseBtn = document.getElementById("lb-close");
+    let lastTriggerEl = null;
+    let openedByKeyboard = false;
+    let activePlateIdx = 0;
 
-    <div class="portrait-wrapper">
-      <img class="portrait-photo" src="assets/portrait.jpg" alt="Portrait of Inu Cho" width="640" height="640" fetchpriority="high">
-    </div>
-  </section>
+    function resetDragStyles() {
+      lb.classList.remove("is-dragging");
+      lb.style.opacity = "";
+      lbCard.style.transform = "";
+      lbImg.style.transform = "";
+      lbImg.style.opacity = "";
+    }
 
-  <!-- Quiet, current focus note -->
-  <aside class="current-status" aria-label="Current Academic Focus" data-sc-in>
-    <span class="status-tag">Currently</span>
-    <p class="status-text">
-      First year in Chemical Biology at UC Berkeley with coursework in Chemistry (Chem 1A/1AL) and Mathematics. Regents' and Chancellor's Scholar. Seeking undergraduate lab appointments in chemical biology, bioengineering, and polymer therapeutics.
-    </p>
-  </aside>
+    function showPlate(idx) {
+      activePlateIdx = (idx + ORIGAMI_PLATES.length) % ORIGAMI_PLATES.length;
+      const p = ORIGAMI_PLATES[activePlateIdx];
+      if (!p) return;
+      lbImg.src = p.img;
+      lbImg.alt = `${p.title} origami folded by Inu Cho`;
+      lbMeta.textContent = `${p.plate} · ${p.designer}`;
+      lbTitle.textContent = p.title;
+      lbSpecs.textContent = p.paper;
+      lbDesc.textContent = p.note;
+    }
 
-  <!-- Selected Research Projects -->
-  <section class="content-section" id="research" data-sc-in>
-    <div class="section-head">
-      <h2>Selected Research</h2>
-      <span class="section-note"><a href="research.html">All investigations →</a></span>
-    </div>
+    function closeLightbox() {
+      resetDragStyles();
+      lb.setAttribute("data-open", "false");
+      if (openedByKeyboard && lastTriggerEl) lastTriggerEl.focus({ preventScroll: true });
+      else if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+    }
 
-    <ul class="editorial-list">
-      <li>
-        <div>
-          <h3 class="item-heading">
-            <a href="research.html#earthman">Cone Beam Computed Tomography &amp; Quantitative Percussion Diagnostics</a>
-          </h3>
-          <div class="item-meta">UC Irvine Earthman Lab · Research Intern · Jul 2025 – Sep 2025</div>
-          <p class="item-desc">
-            Prepared 50 3D-printed teeth in acrylic mounts for Cone Beam Computed Tomography (CBCT) diagnostic testing and assisted with image analysis to evaluate structural changes. Collected and synthesized experimental data across 30 quantitative percussion diagnostic trials to assess dental structural integrity.
-          </p>
-          <div class="item-badges">
-            <span>CBCT Image Analysis</span>
-            <span>·</span>
-            <span>Quantitative Percussion Diagnostics</span>
-          </div>
-        </div>
-        <div class="item-date">2025</div>
-      </li>
+    document.querySelectorAll(".plate-card").forEach((card) => {
+      card.addEventListener("click", (e) => {
+        lastTriggerEl = card;
+        openedByKeyboard = e.detail === 0;
+        resetDragStyles();
+        showPlate(parseInt(card.getAttribute("data-idx"), 10));
+        lb.setAttribute("data-open", "true");
+        if (openedByKeyboard) lbCloseBtn.focus({ preventScroll: true });
+      });
+    });
 
-      <li>
-        <div>
-          <h3 class="item-heading">
-            <a href="research.html#cabrillo">Materials Science &amp; Marine Hydrogel Formulation</a>
-          </h3>
-          <div class="item-meta">Cabrillo Marine Aquarium · Independent Researcher · Jul 2023 – Jun 2026</div>
-          <p class="item-desc">
-            Designed and conducted three independent hypothesis-driven projects across materials science, microbiology, and environmental conservation. Presented novel exopolysaccharide hydrogel reinforcement as a finalist at the Regeneron International Science and Engineering Fair (ISEF). Provided husbandry and specialized care for 12 endangered marine species in the aquatic nursery.
-          </p>
-          <div class="item-badges">
-            <span>Regeneron ISEF Finalist (2025)</span>
-            <span>·</span>
-            <span>1st Place Applied Chemistry &amp; 1st Place Environmental Engineering (LACSEF)</span>
-          </div>
-        </div>
-        <div class="item-date">2023 – 2026</div>
-      </li>
+    document.getElementById("lb-prev").addEventListener("click", () => showPlate(activePlateIdx - 1));
+    document.getElementById("lb-next").addEventListener("click", () => showPlate(activePlateIdx + 1));
+    lbCloseBtn.addEventListener("click", closeLightbox);
+    lb.addEventListener("click", (e) => { if (e.target === lb) closeLightbox(); });
+    document.addEventListener("keydown", (e) => {
+      if (lb.getAttribute("data-open") !== "true") return;
+      if (e.key === "Escape") closeLightbox();
+      else if (e.key === "ArrowLeft") showPlate(activePlateIdx - 1);
+      else if (e.key === "ArrowRight") showPlate(activePlateIdx + 1);
+    });
 
-      <li>
-        <div>
-          <h3 class="item-heading">
-            <a href="research.html#mentor">Scientific Communication &amp; Student Research Mentorship</a>
-          </h3>
-          <div class="item-meta">PVPHS Science Research · Student Mentor · Aug 2024 – Aug 2025</div>
-          <p class="item-desc">
-            Guided junior researchers through the scientific method, project development, and experimental design. Coached students on scientific communication, improving presentations at regional science fairs.
-          </p>
-        </div>
-        <div class="item-date">2024 – 2025</div>
-      </li>
-    </ul>
-  </section>
+    // 1:1 Pointer Drag / Swipe on Lightbox (Horizontal = Prev/Next, Vertical Down = Dismiss)
+    let dragStartX = 0, dragStartY = 0, dragStartT = 0, dragAxis = null, isPointerDown = false;
 
-  <!-- Clinical Care & Personal Pursuits -->
-  <section class="grid-two-col" data-sc-in>
-    <div class="grid-col">
-      <h3>Clinical Care &amp; Service</h3>
-      <p>
-        NREMT-Certified Emergency Medical Technician and California licensed provider. Completed a rigorous two-semester emergency medicine training program through SoCal Regional Occupational Center with 30 hours of clinical ride-along experience.
-      </p>
-      <p>
-        Clinical volunteer at Torrance Memorial Medical Center (100+ hours), transporting patients across departments, supporting nursing discharge, and delivering time-sensitive laboratory specimens.
-      </p>
-      <ul class="info-rows">
-        <li><span class="label">Credential</span><span class="val">NREMT EMT-Basic · BLS Provider</span></li>
-        <li><span class="label">Clinical Training</span><span class="val">SoCal ROC (30 Ride-Along Hours)</span></li>
-        <li><span class="label">Hospital Service</span><span class="val">Torrance Memorial Medical Center (100+ hrs)</span></li>
-        <li><span class="label">Recognition</span><span class="val">President’s Volunteer Service Award (Gold)</span></li>
-      </ul>
-    </div>
+    lbCard.addEventListener("pointerdown", (e) => {
+      if (e.target.closest("button")) return;
+      isPointerDown = true;
+      dragStartX = e.clientX;
+      dragStartY = e.clientY;
+      dragStartT = performance.now();
+      dragAxis = null;
+      lb.classList.add("is-dragging");
+      lbCard.setPointerCapture(e.pointerId);
+    });
 
-    <div class="grid-col">
-      <h3>Academic Leadership &amp; Service</h3>
-      <p>
-        Extensive leadership in national STEM competitions, student advocacy, and community music service across four years.
-      </p>
-      <ul class="info-rows">
-        <li><span class="label">CyberPatriot</span><span class="val">Team Captain (State Platinum Level)</span></li>
-        <li><span class="label">Math Team</span><span class="val">President (PVPHS)</span></li>
-        <li><span class="label">Engineering</span><span class="val">TSA Team Captain (TEAMS National Placement)</span></li>
-        <li><span class="label">Music Service</span><span class="val">Tri-M President &amp; Symphonic Violist</span></li>
-        <li><span class="label">Languages</span><span class="val">English (Native), Korean (Fluent), Spanish</span></li>
-      </ul>
-    </div>
-  </section>
+    lbCard.addEventListener("pointermove", (e) => {
+      if (!isPointerDown) return;
+      const dx = e.clientX - dragStartX;
+      const dy = e.clientY - dragStartY;
+      if (!dragAxis && (Math.abs(dx) > 6 || Math.abs(dy) > 6)) {
+        dragAxis = Math.abs(dx) >= Math.abs(dy) ? "x" : "y";
+      }
+      if (dragAxis === "x") {
+        lbImg.style.transform = `translateX(${dx}px)`;
+        lbImg.style.opacity = String(Math.max(0.45, 1 - Math.abs(dx) / 360));
+      } else if (dragAxis === "y") {
+        const clampedY = dy < 0 ? dy * 0.2 : dy;
+        lbCard.style.transform = `translateY(${clampedY}px) scale(${1 - Math.min(0.05, Math.max(0, clampedY) / 1800)})`;
+        if (dy > 0) lb.style.opacity = String(Math.max(0.2, 1 - dy / 340));
+      }
+    });
 
-  <!-- Origami Showcase Section -->
-  <section class="content-section" data-sc-in>
-    <div class="section-head">
-      <h2>Origami</h2>
-      <span class="section-note"><a href="origami.html">View portfolio &rarr;</a></span>
-    </div>
-    <div class="feature-card">
-      <a class="feature-media" href="origami.html">
-        <img src="assets/origami/model_4.jpg" alt="Phoenix 3.5 origami folded by Inu Cho">
-      </a>
-      <div class="feature-body">
-        <span class="feature-kicker">Featured Model · Phoenix 3.5</span>
-        <h3 class="feature-title"><a href="origami.html">Selected Folding Projects</a></h3>
-        <p class="feature-desc">
-          A collection of origami models folded from metallic foil, elephant hide, and washi paper, including works designed by Satoshi Kamiya, Robert Lang, Beth Johnson, and others.
-        </p>
-        <a class="btn btn-secondary btn-small" href="origami.html">Explore Origami Portfolio &rarr;</a>
-      </div>
-    </div>
-  </section>
-</main>
+    function endDrag(e) {
+      if (!isPointerDown) return;
+      isPointerDown = false;
+      const dx = e.clientX - dragStartX;
+      const dy = e.clientY - dragStartY;
+      const elapsed = Math.max(1, performance.now() - dragStartT);
+      const vx = Math.abs(dx) / elapsed;
+      const vy = dy / elapsed;
 
-<footer class="site-footer">
-  <div class="wrap">
-    <div>
-      <strong>Inu Cho</strong> &middot; Chemical Biology &middot; UC Berkeley
-    </div>
-    <div>
-      <a href="index.html">Overview</a> &middot;
-      <a href="research.html">Research</a> &middot;
-      <a href="cv.html">CV</a> &middot;
-      <a href="origami.html">Origami</a> &middot;
-      <a href="goals.html">Aims</a>
-    </div>
-  </div>
-</footer>
+      lb.classList.remove("is-dragging");
+      if (dragAxis === "x" && (Math.abs(dx) > 60 || vx > 0.35)) {
+        showPlate(dx < 0 ? activePlateIdx + 1 : activePlateIdx - 1);
+      } else if (dragAxis === "y" && (dy > 90 || vy > 0.35)) {
+        closeLightbox();
+        return;
+      }
+      resetDragStyles();
+    }
 
-<script src="assets/scrollcraft.js"></script>
-<script src="assets/site.js"></script>
+    lbCard.addEventListener("pointerup", endDrag);
+    lbCard.addEventListener("pointercancel", endDrag);
+
+    // Native Instant Scroll + Top Progress Hairline
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const progressEl = document.getElementById("scroll-progress");
+
+    window.addEventListener("scroll", () => {
+      const doc = document.documentElement;
+      const max = Math.max(1, doc.scrollHeight - window.innerHeight);
+      progressEl.style.transform = `scaleX(${Math.min(1, window.scrollY / max)})`;
+    }, { passive: true });
+
+    // Smooth anchor scroll on top nav / skip links (native wheel scroll stays instant)
+    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+      anchor.addEventListener("click", (e) => {
+        const id = anchor.getAttribute("href");
+        const target = id && id.length > 1 ? document.querySelector(id) : null;
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: prefersReduced ? "auto" : "smooth", block: "start" });
+        }
+      });
+    });
+
+    // Pre-Viewport Scroll Reveals (starts 140px before entering screen so it settles smoothly)
+    const revealTargets = document.querySelectorAll(".supp-card, .plate-card");
+    if (!prefersReduced && "IntersectionObserver" in window) {
+      revealTargets.forEach((el, idx) => {
+        el.classList.add("reveal-item");
+        el.style.transitionDelay = `${(idx % 3) * 40}ms`;
+      });
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            io.unobserve(entry.target);
+          }
+        });
+      }, { rootMargin: "0px 0px 140px 0px", threshold: 0.01 });
+      revealTargets.forEach((el) => io.observe(el));
+    }
+  </script>
 </body>
 </html>
