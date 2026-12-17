@@ -1035,8 +1035,51 @@
       }
       .supp-card h3 { font-size: 11.5pt !important; margin-bottom: 4pt !important; }
       .supp-card p, .supp-card li { font-size: 9pt !important; color: #222222 !important; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .reveal-item { opacity: 1 !important; transform: none !important; }
     }
     .print-contact-line { display: none; }
+
+    /* ==========================================================================
+       SMOOTH LOAD-IN & SCROLL REVEAL (GPU-composited, reduced-motion safe)
+       ========================================================================== */
+    @media (prefers-reduced-motion: no-preference) {
+      @keyframes heroFadeUp {
+        from { opacity: 0; transform: translateY(12px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes heroFrameIn {
+        from { opacity: 0; transform: translateY(10px) scale(0.985); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+      }
+      .site-header { animation: heroFadeUp 420ms var(--ease-out) 0ms both; }
+      .hero-subtitle { animation: heroFadeUp 460ms var(--ease-out) 60ms both; }
+      .hero-title { animation: heroFadeUp 520ms var(--ease-out) 110ms both; }
+      .archival-frame { animation: heroFrameIn 560ms var(--ease-out) 170ms both; }
+      .hero-grid > .hero-card:nth-child(2) { animation: heroFadeUp 540ms var(--ease-out) 220ms both; }
+      .hero-grid > .hero-card:nth-child(3) { animation: heroFadeUp 540ms var(--ease-out) 280ms both; }
+
+      html.has-reveal .reveal-item {
+        opacity: 0;
+        transform: translateY(14px);
+        transition: opacity 480ms var(--ease-out), transform 480ms var(--ease-out);
+        will-change: opacity, transform;
+      }
+      html.has-reveal .reveal-item.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      html.has-reveal .plate-card.reveal-item {
+        transition: opacity 480ms var(--ease-out) var(--reveal-delay, 0ms),
+                    transform 480ms var(--ease-out) var(--reveal-delay, 0ms),
+                    border-color 200ms var(--ease-out),
+                    box-shadow 200ms var(--ease-out);
+      }
+      html.has-reveal .plate-card.reveal-item.is-visible:hover,
+      html.has-reveal .plate-card.reveal-item.is-visible:focus-visible {
+        transform: translateY(-2px);
+      }
+    }
   </style>
 </head>
 <body>
@@ -1712,6 +1755,33 @@
         }
       });
     });
+
+    // Smooth scroll-in reveal for sections, supplementary cards, and origami plates
+    if (!prefersReduced && "IntersectionObserver" in window) {
+      document.documentElement.classList.add("has-reveal");
+      const revealTargets = [
+        ...document.querySelectorAll(".section-header, .cv-controls, .cv-list, .supp-card")
+      ];
+      const plateCards = [...document.querySelectorAll(".plate-card")];
+      plateCards.forEach((card, i) => {
+        card.style.setProperty("--reveal-delay", `${(i % 3) * 55}ms`);
+        revealTargets.push(card);
+      });
+
+      const revealObserver = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { rootMargin: "0px 0px 40px 0px", threshold: 0.02 });
+
+      revealTargets.forEach((el) => {
+        el.classList.add("reveal-item");
+        revealObserver.observe(el);
+      });
+    }
   </script>
 </body>
 </html>
