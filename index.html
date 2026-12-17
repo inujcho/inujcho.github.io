@@ -702,7 +702,32 @@
       text-decoration: none;
     }
 
-    /* Subtle Top Scroll Progress Hairline & Scroll Reveals */
+    .cv-drawer-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .expand-all-btn {
+      min-height: 44px;
+      padding: 8px 0;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: color 150ms var(--ease-out), transform 130ms var(--ease-out);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .expand-all-btn:hover { color: var(--ink); }
+    }
+    .expand-all-btn:active { transform: scale(0.97); }
+
+    /* Subtle Top Scroll Progress Hairline */
     .scroll-progress {
       position: fixed;
       top: 0;
@@ -714,17 +739,6 @@
       transform: scaleX(0);
       z-index: 9000;
       pointer-events: none;
-    }
-
-    .reveal-item {
-      opacity: 0;
-      transform: translateY(16px);
-      transition: opacity 500ms var(--ease-out), transform 520ms var(--ease-out);
-    }
-
-    .reveal-item.is-visible {
-      opacity: 1;
-      transform: translateY(0);
     }
 
     .footer-links a {
@@ -872,9 +886,10 @@
     @media (max-width: 1024px) {
       .hero-grid { grid-template-columns: 240px 1fr; }
       .hero-card:last-child { grid-column: 1 / -1; }
-      .cv-trigger { grid-template-columns: 140px 140px 1fr 28px; }
-      .cv-role-brief { display: none; }
-      .cv-drawer { padding-left: 296px; }
+      .cv-trigger { grid-template-columns: 140px 1fr 28px; }
+      .cv-cat { display: none; }
+      .cv-role-brief { grid-column: 1 / 3; }
+      .cv-drawer { padding-left: 156px; }
       .supp-grid { grid-template-columns: 1fr; }
       .plates-grid { grid-template-columns: repeat(2, 1fr); }
     }
@@ -888,6 +903,7 @@
       .site-header { padding: 16px 0; gap: 12px; max-width: 100%; }
       .site-nav { gap: 4px 16px; max-width: 100%; }
       .site-nav a { padding: 10px 0; }
+      .site-nav a[href^="mailto:"] { display: none; }
       .site-nav a::after { bottom: 6px; }
       .hero-inner { padding: 28px 0 40px; justify-content: flex-start; max-width: 100%; }
       .hero-subtitle { font-size: 12.5px; line-height: 1.5; max-width: 100%; }
@@ -914,8 +930,12 @@
       }
       .filter-btn[aria-pressed="true"]::after,
       .filter-btn:focus-visible::after { transform: scaleX(1); }
-      .cv-trigger { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 16px 4px; }
-      .cv-toggle-icon { display: none; }
+      .cv-trigger { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 16px 4px; align-items: start; }
+      .cv-cat { display: block; grid-column: 1; }
+      .cv-dates { grid-column: 1; }
+      .cv-org { grid-column: 1; }
+      .cv-role-brief { grid-column: 1; display: block; }
+      .cv-toggle-icon { grid-column: 2; grid-row: 1 / 5; align-self: center; }
       .cv-drawer { padding: 0 4px; }
       .cv-row[data-open="true"] .cv-drawer { padding-bottom: 18px; }
       .supp-grid { grid-template-columns: minmax(0, 1fr); }
@@ -1114,12 +1134,15 @@
             <h2 class="section-title">Curriculum Vitae</h2>
             <p class="section-note">Select a category to filter entries, or click any row to inspect project methods and outcomes.</p>
           </div>
-          <div class="filter-bar" id="filter-bar" role="group" aria-label="Filter CV entries">
-            <span class="filter-underline" aria-hidden="true"></span>
-            <button class="filter-btn" data-cat="All" aria-pressed="true">All</button>
-            <button class="filter-btn" data-cat="Research & Labs" aria-pressed="false">Research &amp; Labs</button>
-            <button class="filter-btn" data-cat="Clinical & Volunteering" aria-pressed="false">Clinical &amp; Volunteering</button>
-            <button class="filter-btn" data-cat="Education & Leadership" aria-pressed="false">Education &amp; Leadership</button>
+          <div class="cv-drawer-actions">
+            <div class="filter-bar" id="filter-bar" role="group" aria-label="Filter CV entries">
+              <span class="filter-underline" aria-hidden="true"></span>
+              <button class="filter-btn" data-cat="All" aria-pressed="true">All</button>
+              <button class="filter-btn" data-cat="Research & Labs" aria-pressed="false">Research &amp; Labs</button>
+              <button class="filter-btn" data-cat="Clinical & Volunteering" aria-pressed="false">Clinical &amp; Volunteering</button>
+              <button class="filter-btn" data-cat="Education & Leadership" aria-pressed="false">Education &amp; Leadership</button>
+            </div>
+            <button class="expand-all-btn" id="expand-all-btn" type="button" aria-pressed="false">Expand all</button>
           </div>
         </div>
 
@@ -1178,7 +1201,7 @@
         <a href="assets/Inu_Cho_CV.pdf" download="Inu_Cho_CV.pdf">Download CV (PDF)</a>
         <a href="https://linkedin.com/in/inu-cho-4a70222b4/" target="_blank" rel="noreferrer">LinkedIn</a>
         <a href="mailto:inucho@berkeley.edu">inucho@berkeley.edu</a>
-        <span>(310) 977-4313</span>
+        <a href="tel:+13109774313">(310) 977-4313</a>
       </div>
     </div>
   </footer>
@@ -1200,7 +1223,7 @@
             <button class="lightbox-nav-btn" id="lb-prev" type="button" aria-label="Previous plate">← Prev</button>
             <button class="lightbox-nav-btn" id="lb-next" type="button" aria-label="Next plate">Next →</button>
           </div>
-          <button class="lightbox-close" id="lb-close" type="button">Close (Esc)</button>
+          <button class="lightbox-close" id="lb-close" type="button" aria-keyshortcuts="Escape">Close</button>
         </div>
       </div>
     </div>
@@ -1431,11 +1454,17 @@
       }
     ];
 
-    // Copy Email (zero-CLS fixed-width label swap)
+    // Copy Email (zero-CLS fixed-width label swap with real error handling)
     const copyBtn = document.getElementById("copy-email-btn");
-    copyBtn.addEventListener("click", () => {
-      navigator.clipboard?.writeText("inucho@berkeley.edu");
-      copyBtn.textContent = "Copied!";
+    copyBtn.setAttribute("aria-live", "polite");
+    copyBtn.addEventListener("click", async () => {
+      try {
+        if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
+        await navigator.clipboard.writeText("inucho@berkeley.edu");
+        copyBtn.textContent = "Copied!";
+      } catch {
+        copyBtn.textContent = "Copy failed";
+      }
       setTimeout(() => { copyBtn.textContent = "Copy Email"; }, 1800);
     });
 
@@ -1467,6 +1496,20 @@
         row.setAttribute("data-open", String(!isOpen));
         btn.setAttribute("aria-expanded", String(!isOpen));
         btn.querySelector(".cv-toggle-icon").textContent = !isOpen ? "−" : "+";
+      });
+    });
+
+    // Expand All / Collapse All CV toggle
+    const expandAllBtn = document.getElementById("expand-all-btn");
+    expandAllBtn.addEventListener("click", () => {
+      const expand = expandAllBtn.getAttribute("aria-pressed") !== "true";
+      expandAllBtn.setAttribute("aria-pressed", String(expand));
+      expandAllBtn.textContent = expand ? "Collapse all" : "Expand all";
+      document.querySelectorAll(".cv-row").forEach((row) => {
+        row.setAttribute("data-open", String(expand));
+        const trig = row.querySelector(".cv-trigger");
+        trig.setAttribute("aria-expanded", String(expand));
+        trig.querySelector(".cv-toggle-icon").textContent = expand ? "−" : "+";
       });
     });
 
@@ -1570,6 +1613,9 @@
       else if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
     }
 
+    const lbPrevBtn = document.getElementById("lb-prev");
+    const lbNextBtn = document.getElementById("lb-next");
+
     document.querySelectorAll(".plate-card").forEach((card) => {
       card.addEventListener("click", (e) => {
         lastTriggerEl = card;
@@ -1577,12 +1623,12 @@
         resetDragStyles();
         showPlate(parseInt(card.getAttribute("data-idx"), 10));
         lb.setAttribute("data-open", "true");
-        if (openedByKeyboard) lbCloseBtn.focus({ preventScroll: true });
+        lbCloseBtn.focus({ preventScroll: true });
       });
     });
 
-    document.getElementById("lb-prev").addEventListener("click", () => showPlate(activePlateIdx - 1));
-    document.getElementById("lb-next").addEventListener("click", () => showPlate(activePlateIdx + 1));
+    lbPrevBtn.addEventListener("click", () => showPlate(activePlateIdx - 1));
+    lbNextBtn.addEventListener("click", () => showPlate(activePlateIdx + 1));
     lbCloseBtn.addEventListener("click", closeLightbox);
     lb.addEventListener("click", (e) => { if (e.target === lb) closeLightbox(); });
     document.addEventListener("keydown", (e) => {
@@ -1590,23 +1636,31 @@
       if (e.key === "Escape") closeLightbox();
       else if (e.key === "ArrowLeft") showPlate(activePlateIdx - 1);
       else if (e.key === "ArrowRight") showPlate(activePlateIdx + 1);
+      else if (e.key === "Tab") {
+        const focusables = [lbPrevBtn, lbNextBtn, lbCloseBtn];
+        const idx = focusables.indexOf(document.activeElement);
+        e.preventDefault();
+        const nextIdx = e.shiftKey
+          ? (idx <= 0 ? focusables.length - 1 : idx - 1)
+          : (idx === -1 || idx >= focusables.length - 1 ? 0 : idx + 1);
+        focusables[nextIdx].focus();
+      }
     });
 
-    // 1:1 Pointer Drag / Swipe on Lightbox (Horizontal = Prev/Next, Vertical Down = Dismiss)
+    // 1:1 Pointer Drag / Swipe scoped to #lb-media (keeps .lightbox-info text selectable)
     let dragStartX = 0, dragStartY = 0, dragStartT = 0, dragAxis = null, isPointerDown = false;
 
-    lbCard.addEventListener("pointerdown", (e) => {
-      if (e.target.closest("button")) return;
+    lbMedia.addEventListener("pointerdown", (e) => {
       isPointerDown = true;
       dragStartX = e.clientX;
       dragStartY = e.clientY;
       dragStartT = performance.now();
       dragAxis = null;
       lb.classList.add("is-dragging");
-      lbCard.setPointerCapture(e.pointerId);
+      lbMedia.setPointerCapture(e.pointerId);
     });
 
-    lbCard.addEventListener("pointermove", (e) => {
+    lbMedia.addEventListener("pointermove", (e) => {
       if (!isPointerDown) return;
       const dx = e.clientX - dragStartX;
       const dy = e.clientY - dragStartY;
@@ -1642,8 +1696,8 @@
       resetDragStyles();
     }
 
-    lbCard.addEventListener("pointerup", endDrag);
-    lbCard.addEventListener("pointercancel", endDrag);
+    lbMedia.addEventListener("pointerup", endDrag);
+    lbMedia.addEventListener("pointercancel", endDrag);
 
     // Native Instant Scroll + Top Progress Hairline
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1666,24 +1720,6 @@
         }
       });
     });
-
-    // Pre-Viewport Scroll Reveals (starts 140px before entering screen so it settles smoothly)
-    const revealTargets = document.querySelectorAll(".supp-card, .plate-card");
-    if (!prefersReduced && "IntersectionObserver" in window) {
-      revealTargets.forEach((el, idx) => {
-        el.classList.add("reveal-item");
-        el.style.transitionDelay = `${(idx % 3) * 40}ms`;
-      });
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            io.unobserve(entry.target);
-          }
-        });
-      }, { rootMargin: "0px 0px 140px 0px", threshold: 0.01 });
-      revealTargets.forEach((el) => io.observe(el));
-    }
   </script>
 </body>
 </html>
