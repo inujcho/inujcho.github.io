@@ -903,7 +903,6 @@
       .site-header { padding: 16px 0; gap: 12px; max-width: 100%; }
       .site-nav { gap: 4px 16px; max-width: 100%; }
       .site-nav a { padding: 10px 0; }
-      .site-nav a[href^="mailto:"] { display: none; }
       .site-nav a::after { bottom: 6px; }
       .hero-inner { padding: 28px 0 40px; justify-content: flex-start; max-width: 100%; }
       .hero-subtitle { font-size: 12.5px; line-height: 1.5; max-width: 100%; }
@@ -913,6 +912,7 @@
       .hero-actions .btn-primary,
       .hero-actions .btn-secondary { flex: 1 1 auto; }
       .cv-section { padding: 44px 0; }
+      .cv-drawer-actions { display: flex; flex-wrap: wrap; width: 100%; gap: 8px 20px; }
       .filter-bar { gap: 4px 18px; width: 100%; }
       .filter-underline { display: none; }
       .filter-btn { position: relative; padding: 10px 0; }
@@ -1209,7 +1209,7 @@
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title">
     <div class="lightbox-card" id="lb-card">
       <div class="lightbox-media" id="lb-media">
-        <img id="lb-img" src="" alt="" />
+        <img id="lb-img" src="" alt="" decoding="async" onerror="this.style.opacity='0'" />
       </div>
       <div class="lightbox-info">
         <div>
@@ -1454,7 +1454,7 @@
       }
     ];
 
-    // Copy Email (zero-CLS fixed-width label swap with real error handling)
+    // Copy Email (zero-CLS fixed-width label swap with mailto fallback)
     const copyBtn = document.getElementById("copy-email-btn");
     copyBtn.setAttribute("aria-live", "polite");
     copyBtn.addEventListener("click", async () => {
@@ -1464,6 +1464,7 @@
         copyBtn.textContent = "Copied!";
       } catch {
         copyBtn.textContent = "Copy failed";
+        window.location.href = "mailto:inucho@berkeley.edu";
       }
       setTimeout(() => { copyBtn.textContent = "Copy Email"; }, 1800);
     });
@@ -1488,6 +1489,15 @@
       </article>
     `).join("");
 
+    const expandAllBtn = document.getElementById("expand-all-btn");
+
+    function syncExpandAllBtn() {
+      const visibleRows = [...document.querySelectorAll(".cv-row")].filter((r) => r.style.display !== "none");
+      const allOpen = visibleRows.length > 0 && visibleRows.every((r) => r.getAttribute("data-open") === "true");
+      expandAllBtn.setAttribute("aria-pressed", String(allOpen));
+      expandAllBtn.textContent = allOpen ? "Collapse all" : "Expand all";
+    }
+
     // CV Accordions
     document.querySelectorAll(".cv-trigger").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -1496,21 +1506,21 @@
         row.setAttribute("data-open", String(!isOpen));
         btn.setAttribute("aria-expanded", String(!isOpen));
         btn.querySelector(".cv-toggle-icon").textContent = !isOpen ? "−" : "+";
+        syncExpandAllBtn();
       });
     });
 
-    // Expand All / Collapse All CV toggle
-    const expandAllBtn = document.getElementById("expand-all-btn");
+    // Expand All / Collapse All CV toggle (scoped to visible rows)
     expandAllBtn.addEventListener("click", () => {
+      const visibleRows = [...document.querySelectorAll(".cv-row")].filter((r) => r.style.display !== "none");
       const expand = expandAllBtn.getAttribute("aria-pressed") !== "true";
-      expandAllBtn.setAttribute("aria-pressed", String(expand));
-      expandAllBtn.textContent = expand ? "Collapse all" : "Expand all";
-      document.querySelectorAll(".cv-row").forEach((row) => {
+      visibleRows.forEach((row) => {
         row.setAttribute("data-open", String(expand));
         const trig = row.querySelector(".cv-trigger");
         trig.setAttribute("aria-expanded", String(expand));
         trig.querySelector(".cv-toggle-icon").textContent = expand ? "−" : "+";
       });
+      syncExpandAllBtn();
     });
 
     // CV Filters (Shared sliding underline + 180ms interruptible fade)
@@ -1548,6 +1558,7 @@
             row.style.display = "none";
           }
         });
+        syncExpandAllBtn();
       });
     });
 
@@ -1598,6 +1609,7 @@
       activePlateIdx = (idx + ORIGAMI_PLATES.length) % ORIGAMI_PLATES.length;
       const p = ORIGAMI_PLATES[activePlateIdx];
       if (!p) return;
+      lbImg.style.opacity = "";
       lbImg.src = p.img;
       lbImg.alt = `${p.title} origami folded by Inu Cho`;
       lbMeta.textContent = `${p.plate} · ${p.designer}`;
