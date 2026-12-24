@@ -36,7 +36,7 @@ Visitors arrive via direct link (`https://inujcho.github.io`), resume header lin
 ## Brand Commitments
 
 - Name: Inu Cho
-- Contact: `inucho@berkeley.edu`, `(310) 977-4313`, `linkedin.com/in/inu-cho-4a70222b4/`, `https://inujcho.github.io`, Berkeley, CA.
+- Contact: `inucho@berkeley.edu`, `linkedin.com/in/inu-cho-4a70222b4/`, `https://inujcho.github.io`, Berkeley, CA.
 
 ## Evidence on Hand
 
