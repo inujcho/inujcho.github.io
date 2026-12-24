@@ -1064,19 +1064,6 @@ a {
   transform: scale(0.985);
 }
 
-.footer-email-direct {
-  font-family: var(--font-heading);
-  font-size: 1.35rem;
-  color: var(--white);
-  margin-bottom: 18px;
-}
-
-.footer-email-direct a {
-  text-decoration: none;
-  border-bottom: 1px solid rgba(245, 246, 247, 0.35);
-  padding-bottom: 2px;
-}
-
 .footer-secondary-actions {
   display: flex;
   flex-wrap: wrap;
