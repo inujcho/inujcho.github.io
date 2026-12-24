@@ -51,6 +51,9 @@ body {
   margin: 0;
   min-height: 100svh;
   background-color: var(--white);
+  background-image: url("/images/grain.png");
+  background-repeat: repeat;
+  background-size: 256px 256px;
   color: var(--charcoal);
   overflow-x: clip;
   padding-bottom: env(safe-area-inset-bottom);
@@ -117,20 +120,6 @@ a {
   top: 16px;
 }
 
-/* Subtle 1958 archival paper grain overlay (GPU-promoted layer so it never forces repaints) */
-.paper-grain {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 999;
-  background-image: url("/images/grain.png");
-  background-repeat: repeat;
-  background-size: 256px 256px;
-  opacity: 0.88;
-  transform: translateZ(0);
-  will-change: transform;
-}
-
 /* Navigation inside the Slate-Blue Hero */
 .site-nav {
   display: flex;
@@ -180,13 +169,16 @@ a {
 
 .cover-1958 {
   flex: 1;
-  background: linear-gradient(
+  background-color: #28282a;
+  background-image: url("/images/grain.png"), linear-gradient(
     180deg,
     #5a6976 0%,
     #5a6976 44%,
     #28282a 44%,
     #28282a 100%
   );
+  background-repeat: repeat, no-repeat;
+  background-size: 256px 256px, 100% 100%;
   border-bottom: 2px solid var(--red);
   color: var(--white);
   padding-top: 28px;
@@ -488,6 +480,9 @@ a {
 /* Slate-Blue Section (Experience Separation) */
 .section-slate {
   background-color: #5a6976;
+  background-image: url("/images/grain.png");
+  background-repeat: repeat;
+  background-size: 256px 256px;
   color: var(--white);
 }
 
@@ -684,6 +679,9 @@ a {
 /* Vintage Red Section (Certifications, Skills & Coursework) */
 .section-red {
   background-color: var(--red);
+  background-image: url("/images/grain.png");
+  background-repeat: repeat;
+  background-size: 256px 256px;
   color: var(--white);
   padding-top: 56px;
   padding-bottom: 56px;
@@ -933,6 +931,9 @@ a {
 .site-footer {
   min-height: 100svh;
   background-color: var(--charcoal);
+  background-image: url("/images/grain.png");
+  background-repeat: repeat;
+  background-size: 256px 256px;
   color: var(--white);
   border-top: 2px solid var(--red);
   padding-top: 48px;

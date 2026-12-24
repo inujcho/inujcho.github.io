@@ -1,41 +1,17 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import Lenis from 'lenis';
 
 gsap.registerPlugin(ScrollTrigger);
 
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// 0. Always start at the very top on reload
+// 0. Always start at the very top on reload (unless deep-linked or back-nav)
 if ('scrollRestoration' in history) {
   history.scrollRestoration = 'manual';
 }
 
-// 1. Sole Smooth-Scroll Engine (Lenis + ScrollTrigger, bypassed under reduced motion)
-let lenis = null;
-let tickerRaf = null;
-
-if (!prefersReducedMotion) {
-  lenis = new Lenis({
-    duration: 1.05,
-    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-    smoothWheel: true,
-  });
-
-  lenis.on('scroll', ScrollTrigger.update);
-
-  tickerRaf = (time) => {
-    lenis.raf(time * 1000);
-  };
-  gsap.ticker.add(tickerRaf);
-  gsap.ticker.lagSmoothing(0);
-}
-
 function forceTopIfNoHash() {
   if (window.location.hash) return;
-  if (lenis) {
-    lenis.scrollTo(0, { immediate: true });
-  }
   window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
 }
 
@@ -49,7 +25,7 @@ window.addEventListener('pageshow', (e) => {
   if (!e.persisted) forceTopIfNoHash();
 });
 
-// Smooth anchor navigation via Lenis
+// Native smooth anchor navigation (no smooth-scroll hijacking on wheel/touch)
 document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
   anchor.addEventListener('click', (e) => {
     const id = anchor.getAttribute('href');
@@ -57,11 +33,7 @@ document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     const target = document.querySelector(id);
     if (!target) return;
     e.preventDefault();
-    if (lenis) {
-      lenis.scrollTo(target, { offset: 0 });
-    } else {
-      target.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
-    }
+    target.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
   });
 });
 
@@ -417,11 +389,7 @@ indexBtns.forEach((btn) => {
     setActiveArchive(idx, true);
     const target = archiveItems[idx];
     if (!target) return;
-    if (lenis) {
-      lenis.scrollTo(target, { offset: -window.innerHeight * 0.22 });
-    } else {
-      target.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'center' });
-    }
+    target.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'center' });
   });
 });
 
@@ -492,7 +460,5 @@ dialog?.addEventListener('close', () => {
 
 // 7. Cleanup on page unload
 window.addEventListener('pagehide', () => {
-  if (tickerRaf) gsap.ticker.remove(tickerRaf);
-  lenis?.destroy();
   ScrollTrigger.getAll().forEach((t) => t.kill());
 });
