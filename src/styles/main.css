@@ -1231,13 +1231,13 @@ a {
 
 @media (max-width: 640px) {
   .site-nav {
-    gap: 4px 12px;
+    gap: 4px 10px;
     flex-wrap: nowrap;
-    justify-content: space-between;
+    justify-content: center;
   }
 
   .site-nav a {
-    font-size: 0.82rem;
+    font-size: 0.78rem;
     min-height: 44px;
     display: inline-flex;
     align-items: center;
@@ -1266,16 +1266,17 @@ a {
     justify-content: space-between;
     align-items: baseline;
     flex-wrap: nowrap;
-    gap: 12px;
+    gap: 10px;
     padding-bottom: 12px;
   }
 
   .cover-italic-title {
-    font-size: 1.25rem;
+    font-size: 1.05rem;
+    white-space: nowrap;
   }
 
   .cover-brand {
-    font-size: 1.65rem;
+    font-size: 1.38rem;
     white-space: nowrap;
   }
 
