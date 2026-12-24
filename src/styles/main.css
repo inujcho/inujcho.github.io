@@ -183,6 +183,8 @@ a {
   color: var(--white);
   padding-top: 28px;
   padding-bottom: 56px;
+  padding-left: 16px;
+  padding-right: 16px;
   display: flex;
 }
 
@@ -927,19 +929,57 @@ a {
   cursor: pointer;
 }
 
+.archive-mobile-caption {
+  display: none;
+}
+
+.archive-mobile-title {
+  display: none;
+}
+
 @media (max-width: 1020px) {
   .archive-layout {
     grid-template-columns: 1fr;
-    gap: 32px;
+    gap: 24px;
   }
   .archive-index,
-  .archive-meta-panel {
-    position: static;
-  }
+  .archive-meta-panel,
   .archive-code {
-    position: static;
-    display: inline-block;
+    display: none;
+  }
+  .archive-mobile-title {
+    display: block;
+    font-family: var(--font-impact);
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    line-height: 1;
+    margin-bottom: 24px;
+  }
+  .archive-mobile-caption {
+    display: block;
+    padding-top: 12px;
+  }
+  .archive-mobile-caption h3 {
+    font-family: var(--font-heading);
+    font-size: 1.45rem;
+    font-weight: 600;
+    margin-bottom: 2px;
+  }
+  .archive-mobile-caption h3 span {
+    font-weight: 500;
+    color: var(--charcoal-muted);
+  }
+  .archive-mobile-spec {
+    font-family: var(--font-heading);
+    font-style: italic;
+    font-size: 0.96rem;
+    color: var(--red);
     margin-bottom: 6px;
+  }
+  .archive-mobile-caption p:last-child {
+    font-size: 0.92rem;
+    color: var(--charcoal-muted);
   }
 }
 
@@ -1191,22 +1231,25 @@ a {
 
 @media (max-width: 640px) {
   .site-nav {
-    gap: 8px 16px;
+    gap: 4px 12px;
+    flex-wrap: nowrap;
+    justify-content: space-between;
   }
 
   .site-nav a {
-    font-size: 0.88rem;
+    font-size: 0.82rem;
     min-height: 44px;
     display: inline-flex;
     align-items: center;
+    white-space: nowrap;
   }
 
   .cover-1958 {
     background-image: url("/images/grain.png"), linear-gradient(
       180deg,
       #5a6976 0%,
-      #5a6976 34%,
-      #28282a 34%,
+      #5a6976 38%,
+      #28282a 38%,
       #28282a 100%
     );
     background-repeat: repeat, no-repeat;
@@ -1220,33 +1263,38 @@ a {
   }
 
   .cover-header {
-    justify-content: flex-start;
-    gap: 8px 16px;
-    padding-bottom: 14px;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: nowrap;
+    gap: 12px;
+    padding-bottom: 12px;
+  }
+
+  .cover-italic-title {
+    font-size: 1.25rem;
+  }
+
+  .cover-brand {
+    font-size: 1.65rem;
+    white-space: nowrap;
   }
 
   .portrait-figure {
-    max-width: 240px;
+    max-width: 100%;
+  }
+
+  .portrait-figure img {
+    aspect-ratio: 4 / 3.4;
+    object-position: center 22%;
+  }
+
+  .hero-kicker-line {
+    font-size: 0.94rem;
+    line-height: 1.45;
   }
 
   .archive-shell {
     padding-inline: 20px;
-  }
-
-  .archive-index-list {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0 16px;
-  }
-
-  .archive-index-btn {
-    grid-template-columns: 22px 1fr;
-    gap: 6px;
-    font-size: 0.8rem;
-  }
-
-  .archive-maker {
-    display: none;
   }
 
   .origami-dialog {
