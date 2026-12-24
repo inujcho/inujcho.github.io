@@ -39,53 +39,61 @@ document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
 
 // 2. Hero Intro & Scroll Choreography (static first frame stays readable if JS/motion disabled)
 if (!prefersReducedMotion) {
-  const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+  const heroTl = gsap.timeline({
+    defaults: { ease: 'power4.out', force3D: true },
+  });
 
   heroTl
-    .from('.site-nav a', {
-      opacity: 0,
-      y: -8,
-      duration: 0.45,
-      stagger: 0.04,
-      clearProps: 'transform,opacity',
-    })
     .from(
       ['.cover-italic-title', '.cover-brand'],
       {
         opacity: 0,
-        y: 16,
-        duration: 0.6,
-        stagger: 0.08,
+        y: 20,
+        duration: 0.85,
+        stagger: 0.12,
         clearProps: 'transform,opacity',
       },
-      0.08
+      0.04
     )
     .from(
       '.portrait-figure',
       {
         opacity: 0,
-        y: 20,
-        duration: 0.65,
+        y: 24,
+        scale: 0.985,
+        duration: 0.9,
         clearProps: 'transform,opacity',
       },
-      0.16
+      0.14
     )
     .from(
       '.cover-intro > *',
       {
         opacity: 0,
-        y: 14,
-        duration: 0.5,
-        stagger: 0.07,
+        y: 16,
+        duration: 0.75,
+        stagger: { each: 0.11, ease: 'power2.out' },
         clearProps: 'transform,opacity',
       },
-      0.22
+      0.24
+    )
+    .from(
+      '.site-nav a',
+      {
+        opacity: 0,
+        y: -8,
+        duration: 0.6,
+        stagger: { each: 0.055, ease: 'power2.out' },
+        clearProps: 'transform,opacity',
+      },
+      0.32
     );
 
   // Subtle scrubbed portrait depth on scroll
   gsap.to('.portrait-figure img', {
     yPercent: -6,
     ease: 'none',
+    force3D: true,
     scrollTrigger: {
       trigger: '.hero',
       start: 'top top',
@@ -97,29 +105,31 @@ if (!prefersReducedMotion) {
   // Education & Honors Mosaic reveal
   gsap.from('#education .mosaic > *', {
     opacity: 0,
-    y: 20,
-    duration: 0.55,
-    stagger: 0.07,
-    ease: 'power3.out',
+    y: 22,
+    duration: 0.75,
+    stagger: { each: 0.08, ease: 'power2.out' },
+    ease: 'power4.out',
+    force3D: true,
     clearProps: 'transform,opacity',
     scrollTrigger: {
       trigger: '#education .mosaic',
-      start: 'top 84%',
+      start: 'top 86%',
       once: true,
     },
   });
 
-  // Experience header + compartments reveal
+  // Experience compartments reveal
   gsap.from('#experience .dossier-cell', {
     opacity: 0,
-    y: 16,
-    duration: 0.45,
-    stagger: 0.045,
-    ease: 'power3.out',
+    y: 18,
+    duration: 0.65,
+    stagger: { each: 0.05, ease: 'power2.out' },
+    ease: 'power4.out',
+    force3D: true,
     clearProps: 'transform,opacity',
     scrollTrigger: {
       trigger: '#experience .dossier-grid',
-      start: 'top 85%',
+      start: 'top 86%',
       once: true,
     },
   });
@@ -127,14 +137,15 @@ if (!prefersReducedMotion) {
   // Certifications & Skills columns reveal
   gsap.from('#skills .skills-mosaic .cell', {
     opacity: 0,
-    y: 18,
-    duration: 0.5,
-    stagger: 0.08,
-    ease: 'power3.out',
+    y: 20,
+    duration: 0.7,
+    stagger: { each: 0.09, ease: 'power2.out' },
+    ease: 'power4.out',
+    force3D: true,
     clearProps: 'transform,opacity',
     scrollTrigger: {
       trigger: '#skills .skills-mosaic',
-      start: 'top 85%',
+      start: 'top 86%',
       once: true,
     },
   });
@@ -142,14 +153,15 @@ if (!prefersReducedMotion) {
   // Correspondence closing reveal
   gsap.from('#contact .footer-center > *', {
     opacity: 0,
-    y: 20,
-    duration: 0.6,
-    stagger: 0.1,
-    ease: 'power3.out',
+    y: 22,
+    duration: 0.8,
+    stagger: { each: 0.12, ease: 'power2.out' },
+    ease: 'power4.out',
+    force3D: true,
     clearProps: 'transform,opacity',
     scrollTrigger: {
       trigger: '#contact .footer-center',
-      start: 'top 85%',
+      start: 'top 86%',
       once: true,
     },
   });
