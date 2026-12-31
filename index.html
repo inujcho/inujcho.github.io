@@ -18,6 +18,27 @@
     <link rel="stylesheet" href="/src/styles/main.css" />
   </head>
   <body>
+    <div class="chapter-progress" id="chapter-progress" aria-hidden="true"></div>
+    <div class="email-portal" id="email-portal" aria-hidden="true">
+      <div class="email-portal-circle" id="email-portal-circle"></div>
+      <div class="email-portal-label" id="email-portal-label">
+        <span class="email-portal-eyebrow" id="email-portal-eyebrow">Opening Gmail</span>
+        <span class="email-portal-addr" id="email-portal-addr">inucho@berkeley.edu</span>
+      </div>
+    </div>
+    <nav class="minimal-menu" id="minimal-menu" aria-label="Chapter quick navigation">
+      <div class="minimal-menu-links">
+        <button type="button" class="minimal-menu-btn is-active" data-scroll-target="#top">Cover</button>
+        <button type="button" class="minimal-menu-btn" data-scroll-target="#education">Education</button>
+        <button type="button" class="minimal-menu-btn" data-scroll-target="#experience">Experience</button>
+        <button type="button" class="minimal-menu-btn" data-scroll-target="#skills">Skills</button>
+        <button type="button" class="minimal-menu-btn" data-scroll-target="#origami">Origami</button>
+        <button type="button" class="minimal-menu-btn" data-scroll-target="#contact">Contact</button>
+      </div>
+      <div class="minimal-menu-track" aria-hidden="true">
+        <div class="minimal-menu-fill" id="minimal-menu-fill"></div>
+      </div>
+    </nav>
     <a class="skip-link" href="#education">Skip to Curriculum Vitae</a>
 
     <main id="top">
@@ -30,7 +51,7 @@
               <a href="#experience">Experience</a>
               <a href="#skills">Skills</a>
               <a href="#origami">Origami</a>
-              <a href="mailto:inucho@berkeley.edu" class="nav-cta">Email Inu</a>
+              <a href="https://mail.google.com/mail/?view=cm&fs=1&to=inucho@berkeley.edu" target="_blank" rel="noopener noreferrer" class="nav-cta" data-gmail-compose>Email Inu</a>
             </nav>
 
             <div class="cover-header">
@@ -66,7 +87,7 @@
                 </p>
 
                 <div class="hero-actions">
-                  <a class="btn btn-red" href="mailto:inucho@berkeley.edu">
+                  <a class="btn btn-red" href="https://mail.google.com/mail/?view=cm&fs=1&to=inucho@berkeley.edu" target="_blank" rel="noopener noreferrer" data-gmail-compose>
                     Email inucho@berkeley.edu
                   </a>
                   <button
@@ -795,7 +816,7 @@
           <p class="footer-kicker">
             Open to undergraduate research, clinical, and hospital opportunities.
           </p>
-          <a class="cta-editorial-link" href="mailto:inucho@berkeley.edu">
+          <a class="cta-editorial-link" href="https://mail.google.com/mail/?view=cm&fs=1&to=inucho@berkeley.edu" target="_blank" rel="noopener noreferrer" data-gmail-compose>
             <span class="cta-editorial-main">Contact me</span>
           </a>
           <div class="footer-secondary-actions">
@@ -816,7 +837,7 @@
 
         <div class="footer-meta">
           <span>Inu Cho &middot; UC Berkeley Chemical Biology</span>
-          <a href="mailto:inucho@berkeley.edu">inucho@berkeley.edu</a>
+          <a href="https://mail.google.com/mail/?view=cm&fs=1&to=inucho@berkeley.edu" target="_blank" rel="noopener noreferrer" data-gmail-compose>inucho@berkeley.edu</a>
           <a href="https://www.linkedin.com/in/inu-cho-4a70222b4/" target="_blank" rel="noopener noreferrer">
             LinkedIn
           </a>
@@ -825,7 +846,7 @@
     </footer>
 
     <!-- FULL-SCREEN ORIGAMI VIEWER -->
-    <dialog id="origami-dialog" class="origami-dialog" aria-labelledby="dialog-title">
+    <dialog id="origami-dialog" class="origami-dialog" tabindex="-1" aria-labelledby="dialog-title">
       <div class="dialog-shell">
         <div class="dialog-bar">
           <span id="dialog-counter" class="tabular"></span>

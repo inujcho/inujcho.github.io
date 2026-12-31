@@ -1,18 +1,133 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { CustomEase } from 'gsap/CustomEase';
+import { SplitText } from 'gsap/SplitText';
+import { ScrollToPlugin } from 'gsap/ScrollToPlugin';
 
-gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(ScrollTrigger, CustomEase, SplitText, ScrollToPlugin);
+CustomEase.create('editorial', '0.22, 1, 0.36, 1');
 
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const isCoarsePointer = window.matchMedia('(pointer: coarse)').matches;
+const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
 // 0. Always start at the very top on reload (unless deep-linked or back-nav)
 if ('scrollRestoration' in history) {
   history.scrollRestoration = 'manual';
 }
 
+// 1. Top-Menu Curve Swipe + Standard Anchor Animated Scroll
+const pageSections = [
+  document.querySelector('.hero'),
+  document.getElementById('education'),
+  document.getElementById('experience'),
+  document.getElementById('skills'),
+  document.getElementById('origami'),
+  document.getElementById('contact'),
+].filter(Boolean);
+
+const minimalMenu = document.getElementById('minimal-menu');
+const minimalMenuBtns = document.querySelectorAll('.minimal-menu-btn');
+const minimalMenuFill = document.getElementById('minimal-menu-fill');
+
+function updateMinimalMenu(activeIdx) {
+  minimalMenuBtns.forEach((btn, i) => {
+    const active = i === activeIdx;
+    btn.classList.toggle('is-active', active);
+    if (!prefersReducedMotion) {
+      gsap.to(btn, {
+        x: active ? -4 : 0,
+        duration: 0.24,
+        ease: 'editorial',
+        overwrite: 'auto',
+      });
+    }
+  });
+  if (!minimalMenu) return;
+  minimalMenu.classList.toggle('is-on-light', activeIdx === 1 || activeIdx === 4);
+  minimalMenu.classList.toggle('is-on-red', activeIdx === 3);
+
+  const shouldShow = activeIdx > 0 && window.innerWidth > 860;
+  if (prefersReducedMotion) {
+    minimalMenu.style.opacity = shouldShow ? '1' : '0';
+    minimalMenu.style.pointerEvents = shouldShow ? 'auto' : 'none';
+    return;
+  }
+  gsap.to(minimalMenu, {
+    opacity: shouldShow ? 1 : 0,
+    x: shouldShow ? 0 : 12,
+    duration: 0.26,
+    ease: 'editorial',
+    overwrite: 'auto',
+    onStart: () => {
+      minimalMenu.style.pointerEvents = shouldShow ? 'auto' : 'none';
+    },
+  });
+}
+
+function animateScrollTo(target) {
+  if (!target) return;
+  if (prefersReducedMotion) {
+    target.scrollIntoView({ behavior: 'auto', block: 'start' });
+    return;
+  }
+
+  document.documentElement.style.scrollSnapType = 'none';
+
+  gsap.to(window, {
+    scrollTo: { y: target, autoKill: true },
+    duration: 1.05,
+    ease: 'power3.inOut',
+    overwrite: 'auto',
+    onComplete: () => {
+      document.documentElement.style.scrollSnapType = '';
+      ScrollTrigger.refresh();
+    },
+    onInterrupt: () => {
+      document.documentElement.style.scrollSnapType = '';
+    },
+  });
+}
+
+if (!prefersReducedMotion && !isCoarsePointer && window.innerWidth > 860) {
+  window.addEventListener('keydown', (e) => {
+    if (dialog?.open) return;
+    if (e.key === 'PageDown' || e.key === 'PageUp') {
+      e.preventDefault();
+      let active = 0;
+      for (let i = 0; i < pageSections.length; i++) {
+        if (pageSections[i].getBoundingClientRect().top <= 16) active = i;
+      }
+      const nextIdx = e.key === 'PageDown' ? active + 1 : active - 1;
+      if (pageSections[nextIdx]) animateScrollTo(pageSections[nextIdx]);
+    }
+  });
+}
+
+window.addEventListener(
+  'scroll',
+  () => {
+    let active = 0;
+    for (let i = 0; i < pageSections.length; i++) {
+      if (pageSections[i].getBoundingClientRect().top <= 24) active = i;
+    }
+    updateMinimalMenu(active);
+  },
+  { passive: true }
+);
+
+minimalMenuBtns.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const sel = btn.dataset.scrollTarget;
+    const target = sel ? document.querySelector(sel) : null;
+    if (target) animateScrollTo(target);
+  });
+});
+
 function forceTopIfNoHash() {
   if (window.location.hash) return;
   window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  updateMinimalMenu(0);
 }
 
 forceTopIfNoHash();
@@ -25,7 +140,7 @@ window.addEventListener('pageshow', (e) => {
   if (!e.persisted) forceTopIfNoHash();
 });
 
-// Native smooth anchor navigation (no smooth-scroll hijacking on wheel/touch)
+// Smooth, slightly slowed ScrollToPlugin glide on all anchor links
 document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
   anchor.addEventListener('click', (e) => {
     const id = anchor.getAttribute('href');
@@ -33,7 +148,7 @@ document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     const target = document.querySelector(id);
     if (!target) return;
     e.preventDefault();
-    target.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+    animateScrollTo(target);
   });
 });
 
@@ -89,11 +204,8 @@ if (!prefersReducedMotion) {
       0.32
     );
 
-  // Subtle scrubbed portrait depth on scroll
-  gsap.to('.portrait-figure img', {
-    yPercent: -6,
-    ease: 'none',
-    force3D: true,
+  // Complex Multi-Layer Hero Parallax Timeline (0.2x cover band, 0.8x portrait, 1.0x intro)
+  const heroScrollTl = gsap.timeline({
     scrollTrigger: {
       trigger: '.hero',
       start: 'top top',
@@ -102,88 +214,447 @@ if (!prefersReducedMotion) {
     },
   });
 
-  // Education & Honors Mosaic reveal
-  gsap.from('#education .mosaic > *', {
-    opacity: 0,
-    y: 22,
-    duration: 0.75,
-    stagger: { each: 0.08, ease: 'power2.out' },
-    ease: 'power4.out',
-    force3D: true,
-    clearProps: 'transform,opacity',
+  heroScrollTl
+    .to('.hero .cover-band', { yPercent: -10, opacity: 0.3, ease: 'none', force3D: true }, 0)
+    .to('.portrait-figure img', { yPercent: 10, scale: 1.05, ease: 'none', force3D: true }, 0)
+    .to('.cover-intro', { yPercent: -5, ease: 'none', force3D: true }, 0);
+
+  // Top Reading Progress Bar + Side Menu Progress Fill (GPU scaleX / scaleY driven by GSAP)
+  const progressBar = document.getElementById('chapter-progress');
+  if (progressBar) {
+    gsap.to(progressBar, {
+      scaleX: 1,
+      ease: 'none',
+      scrollTrigger: {
+        start: 0,
+        end: 'max',
+        scrub: true,
+      },
+    });
+  }
+  if (minimalMenuFill) {
+    gsap.to(minimalMenuFill, {
+      scaleY: 1,
+      ease: 'none',
+      scrollTrigger: {
+        start: 0,
+        end: 'max',
+        scrub: true,
+      },
+    });
+  }
+
+  // Complex Coordinated Chapter Timelines (Reversible on Scroll)
+  const eduTl = gsap.timeline({
     scrollTrigger: {
-      trigger: '#education .mosaic',
-      start: 'top 86%',
-      once: true,
+      trigger: '#education',
+      start: 'top 76%',
+      toggleActions: 'play none none reverse',
     },
+  });
+  eduTl
+    .from('#education .section-head', { opacity: 0, x: -24, duration: 0.45, ease: 'editorial', clearProps: 'transform,opacity' })
+    .from('#education .mosaic > *', {
+      opacity: 0,
+      y: 28,
+      scale: 0.97,
+      duration: 0.55,
+      stagger: 0.1,
+      ease: 'editorial',
+      force3D: true,
+      clearProps: 'transform,opacity',
+    }, 0.08);
+
+  // Responsive SplitText line stagger inside Education & Honors cards
+  document.fonts.ready.then(() => {
+    const eduTextNodes = document.querySelectorAll('#education .mosaic h3, #education .mosaic p, #education .mosaic li');
+    eduTextNodes.forEach((node, idx) => {
+      SplitText.create(node, {
+        type: 'lines',
+        mask: 'lines',
+        autoSplit: true,
+        onSplit(self) {
+          return gsap.from(self.lines, {
+            yPercent: 105,
+            opacity: 0,
+            duration: 0.55,
+            stagger: 0.05,
+            delay: Math.min(idx * 0.035, 0.28),
+            ease: 'editorial',
+            scrollTrigger: {
+              trigger: '#education',
+              start: 'top 76%',
+              toggleActions: 'play none none reverse',
+            },
+          });
+        },
+      });
+    });
   });
 
-  // Experience compartments reveal
-  gsap.from('#experience .dossier-cell', {
-    opacity: 0,
-    y: 18,
-    duration: 0.65,
-    stagger: { each: 0.05, ease: 'power2.out' },
-    ease: 'power4.out',
-    force3D: true,
-    clearProps: 'transform,opacity',
+  const expTl = gsap.timeline({
     scrollTrigger: {
-      trigger: '#experience .dossier-grid',
-      start: 'top 86%',
-      once: true,
+      trigger: '#experience',
+      start: 'top 76%',
+      toggleActions: 'play none none reverse',
     },
+  });
+  expTl
+    .from('#experience .section-head-split', {
+      opacity: 0,
+      y: 18,
+      clipPath: 'inset(0 0 100% 0)',
+      duration: 0.5,
+      ease: 'editorial',
+      clearProps: 'transform,opacity,clipPath',
+    })
+    .from('#experience .filter-btn', {
+      opacity: 0,
+      y: 10,
+      duration: 0.35,
+      stagger: 0.04,
+      ease: 'editorial',
+      clearProps: 'transform,opacity',
+    }, 0.12)
+    .from('#experience .dossier-cell', {
+      opacity: 0,
+      x: (i) => (i % 2 === 0 ? -18 : 18),
+      y: 16,
+      duration: 0.52,
+      stagger: { each: 0.05, ease: 'power2.out' },
+      ease: 'editorial',
+      force3D: true,
+      clearProps: 'transform,opacity',
+    }, 0.16);
+
+  const skillsTl = gsap.timeline({
+    scrollTrigger: {
+      trigger: '#skills',
+      start: 'top 76%',
+      toggleActions: 'play none none reverse',
+    },
+  });
+  skillsTl
+    .from('#skills .section-head', { opacity: 0, x: -24, duration: 0.45, ease: 'editorial', clearProps: 'transform,opacity' })
+    .from('#skills .skills-mosaic .cell', {
+      opacity: 0,
+      y: 26,
+      clipPath: 'inset(0 0 22% 0)',
+      duration: 0.55,
+      stagger: { each: 0.08, ease: 'power2.out' },
+      ease: 'editorial',
+      force3D: true,
+      clearProps: 'transform,opacity,clipPath',
+    }, 0.1);
+
+  const origamiTl = gsap.timeline({
+    scrollTrigger: {
+      trigger: '#origami',
+      start: 'top 76%',
+      toggleActions: 'play none none reverse',
+    },
+  });
+  origamiTl
+    .from('#origami .archive-index', { opacity: 0, x: -26, duration: 0.55, ease: 'editorial', force3D: true, clearProps: 'transform,opacity' }, 0)
+    .from('#origami .archive-meta-panel', { opacity: 0, x: 26, duration: 0.55, ease: 'editorial', force3D: true, clearProps: 'transform,opacity' }, 0.06);
+
+  // Origami Reel Photo Depth (uses #origami as scroller on desktop 100svh frame)
+  const archiveScroller = window.innerWidth > 860 ? '#origami' : window;
+  document.querySelectorAll('#origami .archive-item').forEach((item) => {
+    gsap.fromTo(
+      item,
+      { scale: 0.94, opacity: 0.68 },
+      {
+        scale: 1,
+        opacity: 1,
+        ease: 'none',
+        force3D: true,
+        scrollTrigger: {
+          trigger: item,
+          scroller: archiveScroller,
+          start: 'top 88%',
+          end: 'center 52%',
+          scrub: true,
+        },
+      }
+    );
   });
 
-  // Certifications & Skills columns reveal
-  gsap.from('#skills .skills-mosaic .cell', {
-    opacity: 0,
-    y: 20,
-    duration: 0.7,
-    stagger: { each: 0.09, ease: 'power2.out' },
-    ease: 'power4.out',
-    force3D: true,
-    clearProps: 'transform,opacity',
+  // Correspondence Closing Timeline (rule draw + opacity fade, no bounce)
+  const footerTl = gsap.timeline({
     scrollTrigger: {
-      trigger: '#skills .skills-mosaic',
-      start: 'top 86%',
-      once: true,
+      trigger: '#contact',
+      start: 'top 92%',
+      toggleActions: 'play none none reverse',
     },
+  });
+  footerTl
+    .from('#contact .footer-rule', {
+      scaleX: 0,
+      transformOrigin: 'left center',
+      duration: 0.6,
+      ease: 'editorial',
+      clearProps: 'transform',
+    }, 0)
+    .from('#contact .footer-center > *:not(.footer-rule)', {
+      opacity: 0,
+      duration: 0.42,
+      stagger: { each: 0.06, ease: 'power2.out' },
+      ease: 'power2.out',
+      clearProps: 'opacity',
+    }, 0.04);
+
+  // Responsive Masked Line Splits on Scroll (autoSplit re-splits cleanly on resize)
+  document.fonts.ready.then(() => {
+    const splitTargets = [
+      { el: '#education .section-head h2', trigger: '#education' },
+      { el: '#experience .section-head h2', trigger: '#experience' },
+      { el: '#skills .section-head h2', trigger: '#skills' },
+      { el: '#origami .archive-title', trigger: '#origami' },
+    ];
+
+    splitTargets.forEach(({ el, trigger }) => {
+      const node = document.querySelector(el);
+      if (!node) return;
+      SplitText.create(node, {
+        type: 'lines',
+        mask: 'lines',
+        autoSplit: true,
+        onSplit(self) {
+          return gsap.from(self.lines, {
+            yPercent: 110,
+            opacity: 0,
+            duration: 0.65,
+            stagger: 0.08,
+            ease: 'editorial',
+            scrollTrigger: {
+              trigger,
+              start: 'top 78%',
+              toggleActions: 'play none none reverse',
+            },
+          });
+        },
+      });
+    });
+
+    const heroLead = document.querySelector('.cover-intro p');
+    if (heroLead) {
+      SplitText.create(heroLead, {
+        type: 'lines',
+        mask: 'lines',
+        autoSplit: true,
+        onSplit(self) {
+          return gsap.from(self.lines, {
+            yPercent: 100,
+            opacity: 0,
+            duration: 0.65,
+            stagger: 0.06,
+            delay: 0.22,
+            ease: 'editorial',
+          });
+        },
+      });
+    }
   });
 
-  // Correspondence closing reveal
-  gsap.from('#contact .footer-center > *', {
-    opacity: 0,
-    y: 22,
-    duration: 0.8,
-    stagger: { each: 0.12, ease: 'power2.out' },
-    ease: 'power4.out',
-    force3D: true,
-    clearProps: 'transform,opacity',
-    scrollTrigger: {
-      trigger: '#contact .footer-center',
-      start: 'top 86%',
-      once: true,
-    },
-  });
+  // Magnetic & Tactile GSAP Button Animations (pure quickTo — never overwritten)
+  if (isFinePointer) {
+    const magneticTargets = document.querySelectorAll(
+      '.site-nav a, .cover-cta, .btn-ghost, .btn-red, .btn-outline, .footer-contact-link, .footer-pill, .filter-btn, .dialog-nav-btn, .dialog-close'
+    );
+    magneticTargets.forEach((el) => {
+      const xTo = gsap.quickTo(el, 'x', { duration: 0.35, ease: 'power3.out' });
+      const yTo = gsap.quickTo(el, 'y', { duration: 0.35, ease: 'power3.out' });
+      const scaleTo = gsap.quickTo(el, 'scale', { duration: 0.22, ease: 'power2.out' });
+
+      el.addEventListener('pointermove', (e) => {
+        const rect = el.getBoundingClientRect();
+        const relX = (e.clientX - rect.left) / rect.width - 0.5;
+        const relY = (e.clientY - rect.top) / rect.height - 0.5;
+        xTo(relX * 8);
+        yTo(relY * 5);
+      });
+
+      el.addEventListener('pointerleave', () => {
+        xTo(0);
+        yTo(0);
+        scaleTo(1);
+      });
+
+      el.addEventListener('pointerdown', () => {
+        scaleTo(0.96);
+      });
+
+      el.addEventListener('pointerup', () => {
+        scaleTo(1);
+      });
+    });
+
+    // Editorial Contact CTA hover & press
+    const editorialCta = document.querySelector('.cta-editorial-link');
+    const editorialMain = editorialCta?.querySelector('.cta-editorial-main');
+    if (editorialCta && editorialMain) {
+      editorialCta.addEventListener('pointerenter', () => {
+        gsap.to(editorialMain, { x: 10, duration: 0.28, ease: 'editorial', overwrite: 'auto' });
+      });
+      editorialCta.addEventListener('pointerleave', () => {
+        gsap.to(editorialMain, { x: 0, duration: 0.34, ease: 'editorial', overwrite: 'auto' });
+      });
+      editorialCta.addEventListener('pointerdown', () => {
+        gsap.to(editorialCta, { scale: 0.985, duration: 0.12, ease: 'power2.out', overwrite: 'auto' });
+      });
+      editorialCta.addEventListener('pointerup', () => {
+        gsap.to(editorialCta, { scale: 1, duration: 0.28, ease: 'back.out(2)', overwrite: 'auto' });
+      });
+    }
+
+    // Origami Photo Hover Zoom (GSAP)
+    document.querySelectorAll('.archive-photo-btn').forEach((btn) => {
+      const img = btn.querySelector('img');
+      if (!img) return;
+      btn.addEventListener('pointerenter', () => {
+        gsap.to(img, { scale: 1.025, duration: 0.35, ease: 'editorial', overwrite: 'auto' });
+      });
+      btn.addEventListener('pointerleave', () => {
+        gsap.to(img, { scale: 1, duration: 0.35, ease: 'editorial', overwrite: 'auto' });
+      });
+    });
+  }
 }
 
-// 3. Copy Email Buttons (Hero + Footer)
+// 3. Copy Email, Download CV & Gmail Compose — Strava-Style Full-Screen Radial Portal
+const emailPortal = document.getElementById('email-portal');
+const emailPortalCircle = document.getElementById('email-portal-circle');
+const emailPortalLabel = document.getElementById('email-portal-label');
+const emailPortalEyebrow = document.getElementById('email-portal-eyebrow');
+const emailPortalAddr = document.getElementById('email-portal-addr');
+let emailPortalTl = null;
+
+function launchRadialPortal({ event, link, eyebrow, title, color = '#b34538', holdDuration = 0.65, onPeak }) {
+  if (prefersReducedMotion || !emailPortal || !emailPortalCircle || !emailPortalLabel) {
+    onPeak?.();
+    return;
+  }
+
+  emailPortalTl?.kill();
+
+  const rect = link.getBoundingClientRect();
+  const originX = event?.clientX || rect.left + rect.width / 2;
+  const originY = event?.clientY || rect.top + rect.height / 2;
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+  const maxR = Math.hypot(vw, vh) + 80;
+  const diameter = maxR * 2;
+
+  if (emailPortalEyebrow) emailPortalEyebrow.textContent = eyebrow;
+  if (emailPortalAddr) emailPortalAddr.textContent = title;
+  emailPortalCircle.style.backgroundColor = color;
+
+  gsap.set(emailPortal, { opacity: 1 });
+  gsap.set(emailPortalCircle, {
+    left: originX,
+    top: originY,
+    width: diameter,
+    height: diameter,
+    xPercent: -50,
+    yPercent: -50,
+    scale: 0,
+    force3D: true,
+  });
+  gsap.set(emailPortalLabel, { opacity: 0, y: 12 });
+
+  emailPortalTl = gsap.timeline({
+    onComplete: () => {
+      gsap.set(emailPortal, { opacity: 0 });
+      emailPortalTl = null;
+    },
+  });
+
+  emailPortalTl
+    .to(emailPortalCircle, {
+      scale: 1,
+      duration: 0.56,
+      ease: 'power3.inOut',
+      force3D: true,
+    })
+    .to(
+      emailPortalLabel,
+      { opacity: 1, y: 0, duration: 0.3, ease: 'editorial' },
+      0.24
+    )
+    .add(() => {
+      onPeak?.();
+    }, '+=0.15')
+    .to([emailPortalLabel, emailPortal], {
+      opacity: 0,
+      duration: 0.45,
+      delay: holdDuration,
+      ease: 'power2.out',
+    });
+}
+
+document.querySelectorAll('[data-gmail-compose]').forEach((link) => {
+  link.addEventListener('click', (e) => {
+    const href = link.getAttribute('href');
+    if (!href) return;
+    e.preventDefault();
+    launchRadialPortal({
+      event: e,
+      link,
+      eyebrow: 'Opening Gmail',
+      title: 'inucho@berkeley.edu',
+      color: '#b34538',
+      holdDuration: 0.65,
+      onPeak: () => {
+        const opened = window.open(href, '_blank', 'noopener,noreferrer');
+        if (!opened) {
+          window.location.assign(href);
+        }
+      },
+    });
+  });
+});
+
+document.querySelectorAll('a[download]').forEach((link) => {
+  link.addEventListener('click', () => {
+    if (prefersReducedMotion) return;
+    gsap.fromTo(
+      link,
+      { y: 3, scale: 0.95 },
+      { y: 0, scale: 1, duration: 0.34, ease: 'back.out(2.4)', overwrite: 'auto' }
+    );
+  });
+});
+
 function bindCopyEmail(btnId, statusId) {
   const btn = document.getElementById(btnId);
   const status = document.getElementById(statusId);
+  const defaultLabel = btn?.textContent?.trim() || 'Copy email';
   let timer = null;
+
+  if (status) status.textContent = '';
+
   btn?.addEventListener('click', async () => {
     const email = btn.dataset.email || 'inucho@berkeley.edu';
     try {
       await navigator.clipboard.writeText(email);
-      status.textContent = `Copied ${email} to clipboard.`;
+      btn.textContent = 'Copied!';
     } catch {
-      status.textContent = `Email: ${email}`;
+      btn.textContent = email;
     }
+
+    if (!prefersReducedMotion) {
+      gsap.fromTo(
+        btn,
+        { scale: 0.93 },
+        { scale: 1, duration: 0.35, ease: 'back.out(2.6)', overwrite: 'auto' }
+      );
+    }
+
     clearTimeout(timer);
     timer = setTimeout(() => {
-      if (status) status.textContent = '';
-    }, 3200);
+      btn.textContent = defaultLabel;
+    }, 2200);
   });
 }
 
@@ -196,22 +667,36 @@ const filterIndicator = document.getElementById('filter-indicator');
 const filterButtons = document.querySelectorAll('.filter-btn');
 const dossierCells = document.querySelectorAll('#dossier-grid .dossier-cell');
 
-function moveFilterIndicator(activeBtn) {
+function moveFilterIndicator(activeBtn, immediate = false) {
   if (!filterIndicator || !filterGroup || !activeBtn) return;
   const x = activeBtn.offsetLeft;
   const y = activeBtn.offsetTop;
-  filterIndicator.style.width = `${activeBtn.offsetWidth}px`;
-  filterIndicator.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+  const width = activeBtn.offsetWidth;
+  if (immediate || prefersReducedMotion) {
+    gsap.set(filterIndicator, { x, y, width });
+  } else {
+    gsap.to(filterIndicator, {
+      x,
+      y,
+      width,
+      duration: 0.36,
+      ease: 'editorial',
+      overwrite: 'auto',
+    });
+  }
 }
 
 const initialActiveFilter = document.querySelector('.filter-btn.is-active');
 if (initialActiveFilter) {
-  requestAnimationFrame(() => moveFilterIndicator(initialActiveFilter));
+  requestAnimationFrame(() => moveFilterIndicator(initialActiveFilter, true));
 }
 window.addEventListener('resize', () => {
   const current = document.querySelector('.filter-btn.is-active');
-  if (current) moveFilterIndicator(current);
+  if (current) moveFilterIndicator(current, true);
 });
+
+let filterTl = null;
+const dossierGrid = document.getElementById('dossier-grid');
 
 filterButtons.forEach((btn) => {
   btn.addEventListener('click', () => {
@@ -224,42 +709,134 @@ filterButtons.forEach((btn) => {
     });
     moveFilterIndicator(btn);
 
-    const visibleCells = [];
-    dossierCells.forEach((cell) => {
-      const match = filter === 'all' || cell.dataset.category === filter;
-      cell.hidden = !match;
-      if (match) visibleCells.push(cell);
-    });
-
-    if (!prefersReducedMotion && visibleCells.length) {
-      gsap.killTweensOf(visibleCells);
-      gsap.fromTo(
-        visibleCells,
-        { opacity: 0, y: 10 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.28,
-          stagger: 0.03,
-          ease: 'power2.out',
-          clearProps: 'transform,opacity',
-        }
-      );
+    if (prefersReducedMotion || !dossierGrid) {
+      dossierCells.forEach((cell) => {
+        cell.hidden = !(filter === 'all' || cell.dataset.category === filter);
+      });
+      ScrollTrigger.refresh();
+      return;
     }
 
-    ScrollTrigger.refresh();
+    filterTl?.kill();
+    gsap.killTweensOf([dossierGrid, ...dossierCells]);
+
+    const currentVisible = Array.from(dossierCells).filter((cell) => !cell.hidden);
+    const startHeight = dossierGrid.getBoundingClientRect().height;
+    dossierGrid.style.height = `${startHeight}px`;
+    dossierGrid.style.overflow = 'hidden';
+
+    filterTl = gsap.timeline();
+
+    if (currentVisible.length) {
+      filterTl.to(currentVisible, {
+        opacity: 0,
+        y: -8,
+        duration: 0.16,
+        stagger: 0.012,
+        ease: 'power2.in',
+      });
+    }
+
+    filterTl.add(() => {
+      const nextVisible = [];
+      dossierCells.forEach((cell) => {
+        const match = filter === 'all' || cell.dataset.category === filter;
+        cell.hidden = !match;
+        if (match) nextVisible.push(cell);
+      });
+
+      dossierGrid.style.height = 'auto';
+      const endHeight = dossierGrid.getBoundingClientRect().height;
+      dossierGrid.style.height = `${startHeight}px`;
+
+      gsap.to(dossierGrid, {
+        height: endHeight,
+        duration: 0.44,
+        ease: 'editorial',
+        overwrite: 'auto',
+        onComplete: () => {
+          dossierGrid.style.height = '';
+          dossierGrid.style.overflow = '';
+          ScrollTrigger.refresh();
+        },
+      });
+
+      if (nextVisible.length) {
+        gsap.fromTo(
+          nextVisible,
+          { opacity: 0, y: 12 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.36,
+            delay: 0.08,
+            stagger: 0.035,
+            ease: 'editorial',
+            clearProps: 'transform,opacity',
+          }
+        );
+      }
+    });
   });
 });
 
-// 5. Experience Compartments: Interruptible Pure-CSS Grid Expand/Collapse
+// 5. Experience Compartments: GSAP Expand/Collapse + Plus Rotate + Bullet Stagger
 dossierCells.forEach((cell) => {
   const trigger = cell.querySelector('.dossier-trigger');
+  const panel = cell.querySelector('.dossier-panel');
+  const plus = cell.querySelector('.dossier-plus');
+  const title = cell.querySelector('.dossier-title');
+
+  if (isFinePointer && trigger && plus && title) {
+    trigger.addEventListener('pointerenter', () => {
+      gsap.to(title, { opacity: 0.82, duration: 0.18, ease: 'power2.out', overwrite: 'auto' });
+      gsap.to(plus, { scale: 1.18, duration: 0.2, ease: 'power2.out', overwrite: 'auto' });
+    });
+    trigger.addEventListener('pointerleave', () => {
+      gsap.to(title, { opacity: 1, duration: 0.18, ease: 'power2.out', overwrite: 'auto' });
+      gsap.to(plus, { scale: 1, duration: 0.2, ease: 'power2.out', overwrite: 'auto' });
+    });
+  }
 
   trigger?.addEventListener('click', () => {
     const isOpen = trigger.getAttribute('aria-expanded') === 'true';
     const nextOpen = !isOpen;
     trigger.setAttribute('aria-expanded', String(nextOpen));
     cell.classList.toggle('is-open', nextOpen);
+
+    if (prefersReducedMotion) {
+      if (panel) gsap.set(panel, { height: nextOpen ? 'auto' : 0, opacity: nextOpen ? 1 : 0 });
+      if (plus) gsap.set(plus, { rotation: nextOpen ? 45 : 0 });
+      return;
+    }
+
+    if (plus) {
+      gsap.to(plus, { rotation: nextOpen ? 45 : 0, duration: 0.28, ease: 'editorial', overwrite: 'auto' });
+    }
+
+    if (panel) {
+      if (nextOpen) {
+        gsap.to(panel, { height: 'auto', opacity: 1, duration: 0.36, ease: 'editorial', overwrite: 'auto' });
+        const bullets = cell.querySelectorAll('.bullet-list li');
+        if (bullets.length) {
+          gsap.fromTo(
+            bullets,
+            { opacity: 0, y: 8 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.34,
+              stagger: 0.045,
+              delay: 0.06,
+              ease: 'editorial',
+              clearProps: 'transform,opacity',
+            }
+          );
+        }
+      } else {
+        gsap.to(panel, { height: 0, opacity: 0, duration: 0.26, ease: 'power2.inOut', overwrite: 'auto' });
+      }
+    }
   });
 });
 
@@ -433,10 +1010,9 @@ const dialogNext = document.getElementById('dialog-next');
 
 let activeIndex = 0;
 let lastTrigger = null;
+let dialogNavTl = null;
 
-function renderDialog(index) {
-  activeIndex = (index + origamiData.length) % origamiData.length;
-  const item = origamiData[activeIndex];
+function applyDialogContent(item) {
   dialogImg.src = item.src;
   dialogImg.alt = item.alt;
   dialogTitle.textContent = item.title;
@@ -445,25 +1021,127 @@ function renderDialog(index) {
   dialogCounter.textContent = `${activeIndex + 1} / ${origamiData.length}`;
 }
 
+function renderDialog(index, direction = 0) {
+  activeIndex = (index + origamiData.length) % origamiData.length;
+  const item = origamiData[activeIndex];
+
+  if (prefersReducedMotion || direction === 0) {
+    applyDialogContent(item);
+    return;
+  }
+
+  dialogNavTl?.kill();
+  const targets = [dialogImg, dialogTitle, dialogSpec, dialogDesc];
+  dialogNavTl = gsap.timeline({
+    onComplete: () => {
+      dialogNavTl = null;
+    },
+  });
+
+  dialogNavTl
+    .to(targets, {
+      opacity: 0,
+      x: -direction * 22,
+      scale: 0.985,
+      duration: 0.14,
+      ease: 'power2.in',
+      force3D: true,
+    })
+    .add(() => {
+      applyDialogContent(item);
+    })
+    .fromTo(
+      targets,
+      { opacity: 0, x: direction * 26, scale: 0.985 },
+      {
+        opacity: 1,
+        x: 0,
+        scale: 1,
+        duration: 0.34,
+        stagger: 0.03,
+        ease: 'editorial',
+        force3D: true,
+        clearProps: 'transform,opacity',
+      }
+    );
+}
+
+let isDialogClosing = false;
+
+function closeOrigamiDialog() {
+  if (!dialog?.open || isDialogClosing) return;
+  if (prefersReducedMotion) {
+    dialog.close();
+    return;
+  }
+  isDialogClosing = true;
+  dialogNavTl?.kill();
+  const shell = dialog.querySelector('.dialog-shell');
+  gsap.to(dialog, { opacity: 0, duration: 0.28, ease: 'power2.in' });
+  if (shell) {
+    gsap.to(shell, {
+      opacity: 0,
+      scale: 0.93,
+      y: 18,
+      duration: 0.28,
+      ease: 'power2.in',
+      force3D: true,
+      onComplete: () => {
+        isDialogClosing = false;
+        gsap.set([dialog, shell], { clearProps: 'opacity,transform' });
+        dialog.close();
+      },
+    });
+  } else {
+    isDialogClosing = false;
+    dialog.close();
+  }
+}
+
 document.querySelectorAll('.archive-photo-btn').forEach((trigger) => {
   trigger.addEventListener('click', () => {
     lastTrigger = trigger;
     renderDialog(Number(trigger.dataset.origamiIndex || 0));
     dialog.showModal();
+    dialog.focus({ preventScroll: true });
+    if (!prefersReducedMotion) {
+      const shell = dialog.querySelector('.dialog-shell');
+      const items = dialog.querySelectorAll('.dialog-image-wrap, .dialog-info > *');
+      gsap.fromTo(dialog, { opacity: 0 }, { opacity: 1, duration: 0.32, ease: 'power2.out', clearProps: 'opacity' });
+      if (shell) {
+        gsap.fromTo(
+          shell,
+          { opacity: 0, scale: 0.92, y: 24 },
+          { opacity: 1, scale: 1, y: 0, duration: 0.44, ease: 'editorial', force3D: true, clearProps: 'transform,opacity' }
+        );
+      }
+      if (items.length) {
+        gsap.fromTo(
+          items,
+          { opacity: 0, y: 14 },
+          { opacity: 1, y: 0, duration: 0.4, stagger: 0.05, delay: 0.06, ease: 'editorial', clearProps: 'transform,opacity' }
+        );
+      }
+    }
   });
 });
 
-dialogClose?.addEventListener('click', () => dialog.close());
-dialogPrev?.addEventListener('click', () => renderDialog(activeIndex - 1));
-dialogNext?.addEventListener('click', () => renderDialog(activeIndex + 1));
+dialogClose?.addEventListener('click', closeOrigamiDialog);
+dialogPrev?.addEventListener('click', () => renderDialog(activeIndex - 1, -1));
+dialogNext?.addEventListener('click', () => renderDialog(activeIndex + 1, 1));
+
+dialog?.addEventListener('cancel', (e) => {
+  e.preventDefault();
+  closeOrigamiDialog();
+});
 
 dialog?.addEventListener('keydown', (e) => {
-  if (e.key === 'ArrowLeft') renderDialog(activeIndex - 1);
-  if (e.key === 'ArrowRight') renderDialog(activeIndex + 1);
+  if (e.key === 'ArrowLeft') renderDialog(activeIndex - 1, -1);
+  if (e.key === 'ArrowRight') renderDialog(activeIndex + 1, 1);
 });
 
 dialog?.addEventListener('click', (e) => {
-  if (e.target === dialog) dialog.close();
+  if (e.target === dialog) closeOrigamiDialog();
 });
 
 dialog?.addEventListener('close', () => {

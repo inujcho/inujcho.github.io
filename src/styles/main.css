@@ -44,7 +44,7 @@ html {
 
 section[id],
 footer[id] {
-  scroll-margin-top: 24px;
+  scroll-margin-top: 0;
 }
 
 body {
@@ -137,7 +137,6 @@ a {
   text-decoration: none;
   padding: 6px 2px;
   color: var(--white-muted);
-  transition: color 180ms var(--ease-out);
 }
 
 .site-nav .nav-cta {
@@ -318,11 +317,6 @@ a {
   cursor: pointer;
   user-select: none;
   touch-action: manipulation;
-  transition: transform 140ms var(--ease-out), background-color 180ms var(--ease-out), color 180ms var(--ease-out), border-color 180ms var(--ease-out);
-}
-
-.btn:active {
-  transform: scale(0.97);
 }
 
 .btn-red {
@@ -339,8 +333,8 @@ a {
 
 @media (hover: hover) and (pointer: fine) {
   .btn-red:hover {
-    background-color: var(--white);
-    color: var(--charcoal);
+    background-color: #9e3a2e;
+    color: var(--white);
   }
   .btn-outline:hover {
     border-bottom-color: var(--red);
@@ -348,12 +342,190 @@ a {
   }
 }
 
-/* Sections */
+/* Sections — Distinct Full-Viewport Pages on Desktop */
 .section {
   padding-top: 44px;
   padding-bottom: 44px;
   padding-left: 16px;
   padding-right: 16px;
+}
+
+@media (min-width: 861px) {
+  #education,
+  #experience,
+  #skills {
+    height: 100svh;
+    overflow-y: auto;
+    overscroll-behavior-y: auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  #education > .container,
+  #experience > .container,
+  #skills > .container {
+    margin-top: auto;
+    margin-bottom: auto;
+  }
+
+  #origami {
+    height: 100svh;
+    overflow-y: auto;
+    overscroll-behavior-y: auto;
+  }
+
+  .hero,
+  #education,
+  #experience,
+  #skills,
+  #origami,
+  #contact {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+}
+
+@media (min-width: 861px) and (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-snap-type: y mandatory;
+  }
+}
+
+/* Top Chapter Scroll Progress Bar */
+.chapter-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--red);
+  transform: scaleX(0);
+  transform-origin: left center;
+  z-index: 95;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* Strava-style Radial Expanding Action Portal */
+.email-portal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+.email-portal-circle {
+  position: fixed;
+  border-radius: 50%;
+  background-color: var(--red);
+  will-change: transform;
+  pointer-events: none;
+}
+
+.email-portal-label {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: var(--white);
+  opacity: 0;
+  text-align: center;
+}
+
+.email-portal-eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(245, 246, 247, 0.82);
+}
+
+.email-portal-addr {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  font-weight: 500;
+}
+
+/* Simple Right-Side Menu with GSAP Scroll Progress Track */
+.minimal-menu {
+  position: fixed;
+  right: 22px;
+  top: 50%;
+  transform: translate3d(0, -50%, 0);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 90;
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.minimal-menu-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.minimal-menu-btn {
+  background: transparent;
+  border: 0;
+  padding: 4px 0;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  letter-spacing: 0.03em;
+  color: rgba(245, 246, 247, 0.5);
+  cursor: pointer;
+}
+
+.minimal-menu-btn.is-active {
+  color: var(--white);
+  font-weight: 500;
+}
+
+.minimal-menu-track {
+  width: 2px;
+  background-color: rgba(245, 246, 247, 0.18);
+  position: relative;
+  overflow: hidden;
+}
+
+.minimal-menu-fill {
+  position: absolute;
+  inset: 0;
+  background-color: var(--red);
+  transform: scaleY(0);
+  transform-origin: top center;
+  will-change: transform;
+}
+
+.minimal-menu.is-on-light .minimal-menu-btn {
+  color: rgba(20, 20, 22, 0.45);
+}
+
+.minimal-menu.is-on-light .minimal-menu-btn.is-active {
+  color: var(--charcoal);
+}
+
+.minimal-menu.is-on-light .minimal-menu-track {
+  background-color: rgba(20, 20, 22, 0.14);
+}
+
+.minimal-menu.is-on-red .minimal-menu-fill {
+  background-color: var(--white);
+}
+
+@media (max-width: 860px) {
+  .minimal-menu {
+    display: none;
+  }
 }
 
 #education {
@@ -529,7 +701,6 @@ a {
   background-color: var(--red);
   pointer-events: none;
   z-index: 0;
-  transition: transform 260ms var(--ease-out), width 260ms var(--ease-out);
 }
 
 .filter-btn {
@@ -546,11 +717,6 @@ a {
   cursor: pointer;
   user-select: none;
   touch-action: manipulation;
-  transition: border-color 220ms var(--ease-out), color 220ms var(--ease-out), transform 140ms var(--ease-out);
-}
-
-.filter-btn:active {
-  transform: scale(0.97);
 }
 
 .section-slate .filter-btn.is-active,
@@ -562,9 +728,10 @@ a {
 
 /* Experience Compartments (Unboxed, In-Place Expand — No Column Jumping) */
 .dossier-grid {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px 48px;
+  gap: 8px 48px;
   align-items: start;
 }
 
@@ -574,7 +741,6 @@ a {
   background-color: transparent;
   display: flex;
   flex-direction: column;
-  transition: border-color 180ms var(--ease-out);
 }
 
 .dossier-cell[hidden] {
@@ -590,7 +756,7 @@ a {
   text-align: left;
   background: transparent;
   border: 0;
-  padding: 20px 0;
+  padding: 14px 0;
   color: inherit;
   font: inherit;
   cursor: pointer;
@@ -619,23 +785,7 @@ a {
   font-size: 1.35rem;
   line-height: 1;
   color: var(--white);
-  transition: transform 200ms var(--ease-out);
-}
-
-.dossier-cell.is-open .dossier-plus {
-  transform: rotate(45deg);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .dossier-trigger:hover .dossier-title {
-    opacity: 0.82;
-  }
-  .dossier-trigger:hover .dossier-plus {
-    transform: scale(1.18);
-  }
-  .dossier-cell.is-open .dossier-trigger:hover .dossier-plus {
-    transform: rotate(45deg) scale(1.18);
-  }
+  display: inline-block;
 }
 
 .dossier-tag {
@@ -650,7 +800,6 @@ a {
   font-style: normal;
   font-size: 1.65rem;
   font-weight: 600;
-  transition: opacity 180ms var(--ease-out);
 }
 
 .dossier-role {
@@ -660,24 +809,13 @@ a {
 }
 
 .dossier-panel {
-  display: grid;
-  grid-template-rows: 0fr;
+  display: block;
+  height: 0;
+  overflow: hidden;
   opacity: 0;
-  transition: grid-template-rows 260ms var(--ease-out), opacity 220ms var(--ease-out);
-}
-
-.dossier-cell.is-open .dossier-panel {
-  grid-template-rows: 1fr;
-  opacity: 1;
 }
 
 .dossier-panel-inner {
-  overflow: hidden;
-  padding-bottom: 0;
-  transition: padding-bottom 260ms var(--ease-out);
-}
-
-.dossier-cell.is-open .dossier-panel-inner {
   padding-bottom: 20px;
 }
 
@@ -781,7 +919,6 @@ a {
   font-size: 0.84rem;
   color: var(--charcoal-muted);
   cursor: pointer;
-  transition: color 160ms var(--ease-out);
 }
 
 .archive-num {
@@ -829,7 +966,6 @@ a {
   font-family: var(--font-body);
   font-size: 0.8rem;
   color: var(--charcoal-muted);
-  transition: color 180ms var(--ease-out);
 }
 
 .archive-frame-item.is-active .archive-code {
@@ -853,17 +989,10 @@ a {
   aspect-ratio: 4 / 3;
   object-fit: cover;
   object-position: center center;
-  transition: transform 300ms var(--ease-out);
 }
 
 .archive-photo-btn img.spring-preview-img {
   object-position: center 78%;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .archive-photo-btn:hover img {
-    transform: scale(1.025);
-  }
 }
 
 .archive-meta-panel {
@@ -1038,7 +1167,6 @@ a {
   border-bottom: 2px solid var(--red);
   user-select: none;
   touch-action: manipulation;
-  transition: transform 160ms var(--ease-out), border-color 220ms var(--ease-out);
 }
 
 .cta-editorial-main {
@@ -1048,20 +1176,12 @@ a {
   font-weight: 500;
   line-height: 0.96;
   letter-spacing: -0.02em;
-  transition: transform 220ms var(--ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .cta-editorial-link:hover {
     border-bottom-color: var(--white);
   }
-  .cta-editorial-link:hover .cta-editorial-main {
-    transform: translateX(8px);
-  }
-}
-
-.cta-editorial-link:active {
-  transform: scale(0.985);
 }
 
 .footer-secondary-actions {
@@ -1081,7 +1201,7 @@ a {
   color: var(--white-muted);
 }
 
-/* Full-Screen Origami Dialog (Smooth Scale + Fade Entry/Exit) */
+/* Full-Screen Origami Dialog (GSAP Open/Close) */
 .origami-dialog {
   width: 100vw;
   max-width: 100vw;
@@ -1090,40 +1210,21 @@ a {
   margin: 0;
   border: 0;
   background-color: var(--charcoal);
+  background-image: url("/images/grain.png");
+  background-repeat: repeat;
+  background-size: 256px 256px;
   color: var(--white);
   padding: 28px;
   overflow-y: auto;
   overscroll-behavior: contain;
-  opacity: 0;
-  transform: scale(0.97);
-  transition: opacity 240ms var(--ease-out), transform 280ms var(--ease-out), overlay 280ms allow-discrete, display 280ms allow-discrete;
 }
 
-.origami-dialog[open] {
-  opacity: 1;
-  transform: scale(1);
-}
-
-@starting-style {
-  .origami-dialog[open] {
-    opacity: 0;
-    transform: scale(0.97);
-  }
+.origami-dialog:focus {
+  outline: none;
 }
 
 .origami-dialog::backdrop {
-  background-color: rgba(20, 20, 22, 0);
-  transition: background-color 260ms var(--ease-out), overlay 260ms allow-discrete, display 260ms allow-discrete;
-}
-
-.origami-dialog[open]::backdrop {
   background-color: rgba(20, 20, 22, 0.92);
-}
-
-@starting-style {
-  .origami-dialog[open]::backdrop {
-    background-color: rgba(20, 20, 22, 0);
-  }
 }
 
 .dialog-shell {
@@ -1167,8 +1268,12 @@ a {
 }
 
 .dialog-image-wrap {
-  background-color: transparent;
+  background-color: rgba(255, 255, 255, 0.025);
+  background-image: url("/images/grain.png");
+  background-repeat: repeat;
+  background-size: 256px 256px;
   border: 0;
+  padding: 16px;
 }
 
 .dialog-image-wrap img {
