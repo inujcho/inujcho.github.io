@@ -28,7 +28,8 @@
 }
 
 html {
-  background-color: var(--white);
+  background-color: #5a6976;
+  background-image: linear-gradient(180deg, #5a6976 0%, #5a6976 50%, #2b2b2d 50%, #2b2b2d 100%);
   color: var(--charcoal);
   font-family: var(--font-body);
   font-size: 16px;
@@ -50,13 +51,12 @@ footer[id] {
 body {
   margin: 0;
   min-height: 100svh;
-  background-color: var(--white);
+  background-color: #2b2b2d;
   background-image: url("/images/grain.png");
   background-repeat: repeat;
   background-size: 256px 256px;
   color: var(--charcoal);
   overflow-x: clip;
-  padding-bottom: env(safe-area-inset-bottom);
 }
 
 ::selection {
@@ -1434,19 +1434,19 @@ a {
     background-image: url("/images/grain.png"), linear-gradient(
       180deg,
       #5a6976 0%,
-      #5a6976 34%,
-      #28282a 34%,
+      #5a6976 38%,
+      #28282a 38%,
       #28282a 100%
     );
     background-repeat: repeat, no-repeat;
     background-size: 256px 256px, 100% 100%;
-    min-height: 100svh;
-    padding-top: 10px;
-    padding-bottom: 18px;
+    min-height: 100dvh;
+    padding-top: calc(14px + env(safe-area-inset-top));
+    padding-bottom: 32px;
   }
 
   .cover-inner {
-    gap: 12px;
+    gap: 18px;
     justify-content: space-between;
   }
 
@@ -1455,21 +1455,21 @@ a {
     align-items: baseline;
     flex-wrap: nowrap;
     gap: 10px;
-    padding-bottom: 8px;
+    padding-bottom: 10px;
   }
 
   .cover-italic-title {
-    font-size: 0.96rem;
+    font-size: 1rem;
     white-space: nowrap;
   }
 
   .cover-brand {
-    font-size: 1.28rem;
+    font-size: 1.32rem;
     white-space: nowrap;
   }
 
   .cover-body {
-    gap: 14px;
+    gap: 18px;
   }
 
   .portrait-figure {
@@ -1477,24 +1477,24 @@ a {
   }
 
   .portrait-figure img {
-    height: 24svh;
-    aspect-ratio: auto;
+    height: auto;
+    aspect-ratio: 4 / 3.4;
     object-fit: cover;
-    object-position: center 22%;
+    object-position: center 20%;
   }
 
   .intro-copy {
-    font-size: 0.88rem;
-    line-height: 1.48;
-    margin-bottom: 10px;
+    font-size: 0.94rem;
+    line-height: 1.55;
+    margin-bottom: 14px;
   }
 
   .hero-kicker-line {
-    font-size: 0.82rem;
-    line-height: 1.38;
-    padding-top: 8px;
-    margin-top: 8px;
-    margin-bottom: 12px;
+    font-size: 0.88rem;
+    line-height: 1.42;
+    padding-top: 10px;
+    margin-top: 12px;
+    margin-bottom: 14px;
   }
 
   .hero-actions {
@@ -1554,7 +1554,7 @@ a {
   .site-footer {
     min-height: auto;
     padding-top: 56px;
-    padding-bottom: 44px;
+    padding-bottom: calc(44px + env(safe-area-inset-bottom));
   }
 
   .cta-editorial-main {
