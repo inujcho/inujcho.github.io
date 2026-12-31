@@ -1374,23 +1374,57 @@ a {
   .cell-meta {
     text-align: left;
   }
+
+  .archive-code {
+    position: static;
+    display: inline-block;
+    margin-bottom: 6px;
+    font-weight: 500;
+  }
+
+  .experience-controls {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .dialog-shell {
+    height: auto;
+    min-height: 100%;
+    justify-content: flex-start;
+    gap: 20px;
+  }
+
+  .dialog-image-wrap {
+    padding: 10px;
+  }
+
+  .dialog-image-wrap img {
+    max-height: 52dvh;
+  }
+
+  .dialog-nav .btn {
+    flex: 1;
+  }
 }
 
 @media (max-width: 640px) {
   .section {
-    padding-top: 40px;
-    padding-bottom: 40px;
+    padding-top: 44px;
+    padding-bottom: 44px;
   }
 
   .site-nav {
-    gap: 2px 12px;
-    flex-wrap: wrap;
-    justify-content: center;
+    gap: 8px;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    width: 100%;
   }
 
   .site-nav a {
-    font-size: 0.84rem;
+    font-size: clamp(0.72rem, 3.2vw, 0.84rem);
     min-height: 44px;
+    padding: 4px 0;
     display: inline-flex;
     align-items: center;
     white-space: nowrap;
@@ -1400,18 +1434,20 @@ a {
     background-image: url("/images/grain.png"), linear-gradient(
       180deg,
       #5a6976 0%,
-      #5a6976 38%,
-      #28282a 38%,
+      #5a6976 34%,
+      #28282a 34%,
       #28282a 100%
     );
     background-repeat: repeat, no-repeat;
     background-size: 256px 256px, 100% 100%;
-    padding-top: 18px;
-    padding-bottom: 40px;
+    min-height: 100svh;
+    padding-top: 10px;
+    padding-bottom: 18px;
   }
 
   .cover-inner {
-    gap: 20px;
+    gap: 12px;
+    justify-content: space-between;
   }
 
   .cover-header {
@@ -1419,17 +1455,21 @@ a {
     align-items: baseline;
     flex-wrap: nowrap;
     gap: 10px;
-    padding-bottom: 12px;
+    padding-bottom: 8px;
   }
 
   .cover-italic-title {
-    font-size: 1.05rem;
+    font-size: 0.96rem;
     white-space: nowrap;
   }
 
   .cover-brand {
-    font-size: 1.38rem;
+    font-size: 1.28rem;
     white-space: nowrap;
+  }
+
+  .cover-body {
+    gap: 14px;
   }
 
   .portrait-figure {
@@ -1437,30 +1477,52 @@ a {
   }
 
   .portrait-figure img {
-    aspect-ratio: 4 / 3.4;
+    height: 24svh;
+    aspect-ratio: auto;
     object-fit: cover;
     object-position: center 22%;
   }
 
+  .intro-copy {
+    font-size: 0.88rem;
+    line-height: 1.48;
+    margin-bottom: 10px;
+  }
+
   .hero-kicker-line {
-    font-size: 0.94rem;
-    line-height: 1.45;
+    font-size: 0.82rem;
+    line-height: 1.38;
+    padding-top: 8px;
+    margin-top: 8px;
+    margin-bottom: 12px;
   }
 
   .hero-actions {
-    gap: 12px 18px;
+    gap: 8px 16px;
   }
 
   .hero-actions .btn-red {
     width: 100%;
+    min-height: 44px;
+    padding: 8px 16px;
   }
 
   .section-head {
     margin-bottom: 24px;
   }
 
+  .cell-charcoal,
+  .cell-slate {
+    padding: 20px;
+  }
+
   .dossier-title {
     font-size: 1.42rem;
+  }
+
+  .dossier-top {
+    flex-wrap: wrap;
+    gap: 4px 12px;
   }
 
   .archive-shell {
@@ -1476,17 +1538,27 @@ a {
   }
 
   .filter-group {
-    gap: 6px;
+    flex-wrap: nowrap;
+    width: 100%;
+    gap: 4px;
   }
 
   .filter-btn {
-    padding: 8px 11px;
-    font-size: 0.82rem;
+    flex: 1 1 auto;
+    padding: 8px 6px;
+    font-size: clamp(0.72rem, 3.1vw, 0.82rem);
+    white-space: nowrap;
+    text-align: center;
   }
 
   .site-footer {
-    padding-top: 40px;
-    padding-bottom: 36px;
+    min-height: auto;
+    padding-top: 56px;
+    padding-bottom: 44px;
+  }
+
+  .cta-editorial-main {
+    font-size: clamp(2.8rem, 13vw, 4rem);
   }
 
   .footer-meta {

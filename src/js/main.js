@@ -188,20 +188,92 @@ if (!prefersReducedMotion) {
       0.32
     );
 
-  // Multi-Layer Hero Parallax Timeline (keeps .cover-1958 container flush, moves inner layers)
-  const heroScrollTl = gsap.timeline({
-    scrollTrigger: {
-      trigger: '.hero',
-      start: 'top top',
-      end: 'bottom top',
-      scrub: true,
-    },
+  // Responsive Hero & Origami ScrollTrigger Choreography (matchMedia handles desktop vs mobile cleanly)
+  const mm = gsap.matchMedia();
+
+  mm.add('(min-width: 861px)', () => {
+    const heroScrollTl = gsap.timeline({
+      scrollTrigger: {
+        trigger: '.hero',
+        start: 'top top',
+        end: 'bottom top',
+        scrub: true,
+      },
+    });
+
+    heroScrollTl
+      .to('.hero .cover-header', { yPercent: -12, ease: 'none', force3D: true }, 0)
+      .to('.portrait-figure img', { yPercent: 10, scale: 1.05, ease: 'none', force3D: true }, 0)
+      .to('.cover-intro', { yPercent: -5, ease: 'none', force3D: true }, 0);
+
+    document.querySelectorAll('#origami .archive-frame-item').forEach((item, idx) => {
+      if (idx === 0) return;
+      gsap.fromTo(
+        item,
+        { scale: 0.96 },
+        {
+          scale: 1,
+          ease: 'none',
+          force3D: true,
+          scrollTrigger: {
+            trigger: item,
+            scroller: '#origami',
+            start: 'top 88%',
+            end: 'center 52%',
+            scrub: true,
+          },
+        }
+      );
+    });
   });
 
-  heroScrollTl
-    .to('.hero .cover-header', { yPercent: -12, ease: 'none', force3D: true }, 0)
-    .to('.portrait-figure img', { yPercent: 10, scale: 1.05, ease: 'none', force3D: true }, 0)
-    .to('.cover-intro', { yPercent: -5, ease: 'none', force3D: true }, 0);
+  mm.add('(max-width: 860px)', () => {
+    gsap.to('.portrait-figure img', {
+      yPercent: 4,
+      ease: 'none',
+      force3D: true,
+      scrollTrigger: {
+        trigger: '.hero',
+        start: 'top top',
+        end: 'bottom top',
+        scrub: true,
+      },
+    });
+
+    document.querySelectorAll('#origami .archive-frame-item').forEach((item, idx) => {
+      if (idx === 0) return;
+      gsap.fromTo(
+        item,
+        { scale: 0.96 },
+        {
+          scale: 1,
+          ease: 'none',
+          force3D: true,
+          scrollTrigger: {
+            trigger: item,
+            start: 'top 88%',
+            end: 'center 58%',
+            scrub: true,
+          },
+        }
+      );
+      const caption = item.querySelector('.archive-mobile-caption');
+      if (caption) {
+        gsap.from(caption, {
+          y: 12,
+          duration: 0.45,
+          ease: 'editorial',
+          clearProps: 'transform',
+          scrollTrigger: {
+            trigger: item,
+            start: 'top 76%',
+            fastScrollEnd: true,
+            toggleActions: 'play none none reverse',
+          },
+        });
+      }
+    });
+  });
 
   // Top Reading Progress Bar + Side Menu Progress Fill (GPU scaleX / scaleY driven by GSAP)
   const progressBar = document.getElementById('chapter-progress');
@@ -311,28 +383,6 @@ if (!prefersReducedMotion) {
   origamiTl
     .from('#origami .archive-index', { x: -20, duration: 0.5, ease: 'editorial', force3D: true, clearProps: 'transform' }, 0)
     .from('#origami .archive-meta-panel', { x: 20, duration: 0.5, ease: 'editorial', force3D: true, clearProps: 'transform' }, 0.06);
-
-  // Origami Reel Photo Depth (skip index 0 so default Maple Leaf rests at scale 1)
-  const archiveScroller = window.innerWidth > 860 ? '#origami' : window;
-  document.querySelectorAll('#origami .archive-frame-item').forEach((item, idx) => {
-    if (idx === 0) return;
-    gsap.fromTo(
-      item,
-      { scale: 0.96 },
-      {
-        scale: 1,
-        ease: 'none',
-        force3D: true,
-        scrollTrigger: {
-          trigger: item,
-          scroller: archiveScroller,
-          start: 'top 88%',
-          end: 'center 52%',
-          scrub: true,
-        },
-      }
-    );
-  });
 
   // Correspondence Closing Timeline (rule draw, opacity stays 1 at rest)
   const footerTl = gsap.timeline({
@@ -491,6 +541,20 @@ if (!prefersReducedMotion) {
         gsap.to(img, { scale: 1, duration: 0.35, ease: 'editorial', overwrite: 'auto' });
       });
     });
+  } else {
+    // Tactile GSAP tap feedback for touch devices
+    document
+      .querySelectorAll('.site-nav a, .btn-red, .btn-outline, .filter-btn, .expand-all-btn, .dialog-close, .cta-editorial-link')
+      .forEach((el) => {
+        el.addEventListener('pointerdown', () => {
+          gsap.to(el, { scale: 0.97, duration: 0.12, ease: 'power2.out', overwrite: 'auto' });
+        });
+        const resetTap = () => {
+          gsap.to(el, { scale: 1, duration: 0.28, ease: 'back.out(2)', overwrite: 'auto' });
+        };
+        el.addEventListener('pointerup', resetTap);
+        el.addEventListener('pointercancel', resetTap);
+      });
   }
 }
 
