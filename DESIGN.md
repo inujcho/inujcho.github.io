@@ -15,6 +15,6 @@
 - **Body & CV (`--font-body`):** `Newsreader` (400/500, roman & italic)
 
 ## Motion & Accessibility
-- **Smooth Scroll:** `Lenis` synced with `GSAP ScrollTrigger` (bypassed when `prefers-reduced-motion: reduce`).
-- **UI Transitions:** Compositor-only (`transform`, `opacity`) and `grid-template-rows` for interruptible dossier expand/collapse; `@starting-style` for `#origami-dialog`.
-- **Keyboard & Touch:** `44px` minimum tap targets, `:focus-visible` outlines, `ArrowLeft`/`ArrowRight`/`Escape` in `<dialog>`, `overscroll-behavior: contain` in modals.
+- **Scroll & Snap:** Native desktop `scroll-snap-type: y mandatory` with `100svh` scrollable chapter frames, paired with GSAP `ScrollTrigger`, `ScrollToPlugin`, `SplitText`, and `CustomEase` (bypassed when `prefers-reduced-motion: reduce`).
+- **UI Transitions:** GSAP-driven radial email portal (`mailto:`), sliding filter indicator & height-locked grid transitions, dossier expand/collapse (`height: 'auto'`), and `#origami-dialog` open/close/next/prev choreography.
+- **Keyboard & Touch:** `44px` minimum tap targets, `:focus-visible` outlines, `inert` on hidden navigation, `ArrowLeft`/`ArrowRight`/`Escape` in `<dialog>`, `overscroll-behavior: contain` in modals.

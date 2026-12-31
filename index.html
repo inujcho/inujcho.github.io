@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#5E6D7A" />
+    <meta name="theme-color" content="#5a6976" />
     <title>Inu Cho — Curriculum Vitae &amp; Origami Portfolio</title>
     <meta
       name="description"
@@ -22,7 +22,7 @@
     <div class="email-portal" id="email-portal" aria-hidden="true">
       <div class="email-portal-circle" id="email-portal-circle"></div>
       <div class="email-portal-label" id="email-portal-label">
-        <span class="email-portal-eyebrow" id="email-portal-eyebrow">Opening Gmail</span>
+        <span class="email-portal-eyebrow" id="email-portal-eyebrow">Opening Email</span>
         <span class="email-portal-addr" id="email-portal-addr">inucho@berkeley.edu</span>
       </div>
     </div>
@@ -51,7 +51,7 @@
               <a href="#experience">Experience</a>
               <a href="#skills">Skills</a>
               <a href="#origami">Origami</a>
-              <a href="https://mail.google.com/mail/?view=cm&fs=1&to=inucho@berkeley.edu" target="_blank" rel="noopener noreferrer" class="nav-cta" data-gmail-compose>Email Inu</a>
+              <a href="mailto:inucho@berkeley.edu" class="nav-cta" data-email-portal>Email Inu</a>
             </nav>
 
             <div class="cover-header">
@@ -87,7 +87,7 @@
                 </p>
 
                 <div class="hero-actions">
-                  <a class="btn btn-red" href="https://mail.google.com/mail/?view=cm&fs=1&to=inucho@berkeley.edu" target="_blank" rel="noopener noreferrer" data-gmail-compose>
+                  <a class="btn btn-red" href="mailto:inucho@berkeley.edu" data-email-portal>
                     Email inucho@berkeley.edu
                   </a>
                   <button
@@ -102,7 +102,7 @@
                     Download CV (PDF)
                   </a>
                 </div>
-                <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+                <p class="sr-only" id="copy-status" role="status" aria-live="polite"></p>
               </div>
             </div>
           </div>
@@ -187,30 +187,35 @@
               <h2 id="experience-heading">Research, Clinical &amp; Leadership</h2>
             </div>
 
-            <div class="filter-group" role="group" aria-label="Filter experience by category">
-              <span class="filter-indicator" id="filter-indicator" aria-hidden="true"></span>
-              <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">
-                All
-              </button>
-              <button type="button" class="filter-btn" data-filter="research" aria-pressed="false">
-                Research
-              </button>
-              <button type="button" class="filter-btn" data-filter="clinical" aria-pressed="false">
-                Clinical &amp; EMT
-              </button>
-              <button type="button" class="filter-btn" data-filter="leadership" aria-pressed="false">
-                Leadership
+            <div class="experience-controls">
+              <div class="filter-group" role="group" aria-label="Filter experience by category">
+                <span class="filter-indicator" id="filter-indicator" aria-hidden="true"></span>
+                <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">
+                  All
+                </button>
+                <button type="button" class="filter-btn" data-filter="research" aria-pressed="false">
+                  Research
+                </button>
+                <button type="button" class="filter-btn" data-filter="clinical" aria-pressed="false">
+                  Clinical &amp; EMT
+                </button>
+                <button type="button" class="filter-btn" data-filter="leadership" aria-pressed="false">
+                  Leadership
+                </button>
+              </div>
+              <button type="button" class="expand-all-btn" id="expand-all-dossiers" aria-expanded="false">
+                Expand all
               </button>
             </div>
           </div>
 
           <div class="dossier-grid" id="dossier-grid">
             <!-- 1. UCI Earthman Lab -->
-            <article class="dossier-cell" data-category="research">
+            <article class="dossier-cell is-open" data-category="research">
               <button
                 type="button"
                 class="dossier-trigger"
-                aria-expanded="false"
+                aria-expanded="true"
                 aria-controls="dossier-uci"
               >
                 <div class="dossier-top">
@@ -240,11 +245,11 @@
             </article>
 
             <!-- 2. Cabrillo Marine Aquarium -->
-            <article class="dossier-cell" data-category="research">
+            <article class="dossier-cell is-open" data-category="research">
               <button
                 type="button"
                 class="dossier-trigger"
-                aria-expanded="false"
+                aria-expanded="true"
                 aria-controls="dossier-cabrillo"
               >
                 <div class="dossier-top">
@@ -274,11 +279,11 @@
             </article>
 
             <!-- 3. SoCal ROC EMT -->
-            <article class="dossier-cell" data-category="clinical">
+            <article class="dossier-cell is-open" data-category="clinical">
               <button
                 type="button"
                 class="dossier-trigger"
-                aria-expanded="false"
+                aria-expanded="true"
                 aria-controls="dossier-emt"
               >
                 <div class="dossier-top">
@@ -309,11 +314,11 @@
             </article>
 
             <!-- 4. Torrance Memorial -->
-            <article class="dossier-cell" data-category="clinical">
+            <article class="dossier-cell is-open" data-category="clinical">
               <button
                 type="button"
                 class="dossier-trigger"
-                aria-expanded="false"
+                aria-expanded="true"
                 aria-controls="dossier-torrance"
               >
                 <div class="dossier-top">
@@ -546,11 +551,14 @@
 
             <div class="cell">
               <h3 class="cell-serif-sm">Clinical &amp; Technical</h3>
-              <p>
-                CPR/AED, airway management, prehospital trauma life support, medication administration, patient
-                assessment, triage, patient transport &amp; discharge support, vital-sign monitoring, CBCT image
-                analysis, quantitative percussion diagnostics, laboratory data collection, hydrogel formulation, serial
-                dilution
+              <p class="skill-subgroup">
+                <strong>Clinical &amp; EMS:</strong> CPR/AED, airway management, prehospital trauma life support,
+                medication administration, patient assessment, triage, transport &amp; discharge support, vital-sign
+                monitoring
+              </p>
+              <p class="skill-subgroup">
+                <strong>Laboratory &amp; Imaging:</strong> CBCT image analysis, quantitative percussion diagnostics,
+                laboratory data collection, hydrogel formulation, serial dilution
               </p>
             </div>
 
@@ -816,7 +824,7 @@
           <p class="footer-kicker">
             Open to undergraduate research, clinical, and hospital opportunities.
           </p>
-          <a class="cta-editorial-link" href="https://mail.google.com/mail/?view=cm&fs=1&to=inucho@berkeley.edu" target="_blank" rel="noopener noreferrer" data-gmail-compose>
+          <a class="cta-editorial-link" href="mailto:inucho@berkeley.edu" data-email-portal>
             <span class="cta-editorial-main">Contact me</span>
           </a>
           <div class="footer-secondary-actions">
@@ -832,12 +840,12 @@
               Download CV (PDF)
             </a>
           </div>
-          <p class="copy-status" id="footer-copy-status" role="status" aria-live="polite"></p>
+          <p class="sr-only" id="footer-copy-status" role="status" aria-live="polite"></p>
         </div>
 
         <div class="footer-meta">
           <span>Inu Cho &middot; UC Berkeley Chemical Biology</span>
-          <a href="https://mail.google.com/mail/?view=cm&fs=1&to=inucho@berkeley.edu" target="_blank" rel="noopener noreferrer" data-gmail-compose>inucho@berkeley.edu</a>
+          <a href="mailto:inucho@berkeley.edu" data-email-portal>inucho@berkeley.edu</a>
           <a href="https://www.linkedin.com/in/inu-cho-4a70222b4/" target="_blank" rel="noopener noreferrer">
             LinkedIn
           </a>
